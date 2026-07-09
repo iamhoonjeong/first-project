@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
@@ -26,6 +29,11 @@ public class Player : MonoBehaviour
     private Vector2 minScreenBounds;
     private Vector2 maxScreenBounds;
 
+    [Header("Attack")]
+    [SerializeField] private Transform hitBoxPosition;
+    [SerializeField] private Vector2 attackSize = new Vector2(1f, 1f);
+    [SerializeField] private LayerMask targetLayer;
+
     private void Awake()
     {
         SetFrameRate();
@@ -44,6 +52,19 @@ public class Player : MonoBehaviour
         {
             HandleDash();
         }
+
+        if (CheckGamepadAttack())
+        {
+            Attack();
+        }
+    }
+
+    private bool CheckGamepadAttack()
+    {
+
+        if (Gamepad.current == null) return false;
+
+        return Gamepad.current.buttonWest.wasPressedThisFrame;
     }
 
     private void FixedUpdate()
@@ -134,6 +155,29 @@ public class Player : MonoBehaviour
     {
         if (Gamepad.current == null) return false;
 
-        return Gamepad.current.buttonEast.wasPressedThisFrame;
+        return Gamepad.current.buttonSouth.wasPressedThisFrame;
+    }
+
+    public void Attack()
+    {
+        RaycastHit2D[] hits = Physics2D.BoxCastAll((Vector2)hitBoxPosition.position, attackSize, 0, Vector2.zero, 0f, targetLayer);
+        print(hits);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider != null)
+            {
+                IDamageable damageable = hit.collider.GetComponent<IDamageable>();
+
+                if (damageable != null)
+                {
+                    damageable.TakeDamage();
+                }
+            }
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireCube(new Vector3(hitBoxPosition.position.x, hitBoxPosition.position.y, 0), attackSize);
     }
 }
