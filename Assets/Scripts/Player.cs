@@ -1,5 +1,4 @@
 using System.Collections;
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,9 +6,10 @@ public class Player : MonoBehaviour
 {
     [Header("Joystick")]
     private FixedJoystick joystick;
+    private Gamepad currentGamepad;
 
     [Header("Movement")]
-    private Rigidbody2D rigidbody;
+    private Rigidbody2D rb;
     [SerializeField] private float moveSpeed = 5f;
     private Vector2 moveVelocity;
     private bool isFlipped;
@@ -21,6 +21,8 @@ public class Player : MonoBehaviour
     private float dashDuration = 0.1f;
     private bool canDash = true;
     private bool isDashing = false;
+    private WaitForSeconds dashDurationWait;
+    private WaitForSeconds dashCooldownWait;
 
     [Header("Movement Area")]
     private float characterPaddingX = 0.5f;
@@ -33,21 +35,33 @@ public class Player : MonoBehaviour
     [SerializeField] private float hitBoxDistance = 1f;
     [SerializeField] private Vector2 attackSize = new Vector2(1f, 1f);
     [SerializeField] private LayerMask targetLayer;
+    private float NextAttackTime;
+    private float attackCooldown = 0.05f;
 
     private void Awake()
     {
         SetFrameRate();
         CalculateScreenBounds();
         FindObjects();
+
+        dashDurationWait = new WaitForSeconds(dashDuration);
+        dashCooldownWait = new WaitForSeconds(dashCooldown);
+
+        InputSystem.onDeviceChange += OnDeviceChange;
+        currentGamepad = Gamepad.current;
     }
 
     private void Update()
     {
+
         if (isDashing) return;
 
         HandleMovement();
         UpdateCharacterRotation();
+
+
         ClampPosition();
+
 
         if (Input.GetKeyDown(KeyCode.Space) || CheckGamepadDash())
         {
@@ -60,25 +74,10 @@ public class Player : MonoBehaviour
         }
     }
 
-    private bool CheckGamepadAttack()
-    {
-
-        if (Gamepad.current == null) return false;
-
-        return Gamepad.current.buttonWest.wasPressedThisFrame;
-    }
-
-    private void FixedUpdate()
-    {
-        if (isDashing) return;
-
-        rigidbody.linearVelocity = moveVelocity;
-    }
-
     private void FindObjects()
     {
         if (joystick == null) joystick = FindAnyObjectByType<FixedJoystick>();
-        if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
     }
 
     private void CalculateScreenBounds()
@@ -89,20 +88,36 @@ public class Player : MonoBehaviour
         minScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, transform.position.z));
         maxScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, transform.position.z));
     }
+    private void OnDestroy()
+    {
+        // 메모리 누수 방지를 위해 오브젝트가 파괴될 때 이벤트 해제
+        InputSystem.onDeviceChange -= OnDeviceChange;
+    }
+
+    private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+    {
+        if (device is Gamepad)
+        {
+            currentGamepad = Gamepad.current;
+        }
+    }
 
     private void ClampPosition()
     {
-        Vector3 currentPosition = transform.position;
-        currentPosition.x = Mathf.Clamp(currentPosition.x, minScreenBounds.x + characterPaddingX, maxScreenBounds.x - characterPaddingX);
-        currentPosition.y = Mathf.Clamp(currentPosition.y, minScreenBounds.y + characterPaddingY, maxScreenBounds.y - characterPaddingY);
-        transform.position = currentPosition;
     }
 
     private void SetFrameRate()
     {
-        int deviceRefreshRate = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
-        Application.targetFrameRate = deviceRefreshRate > 0 ? deviceRefreshRate : 60;
-        QualitySettings.vSyncCount = 0;
+#if !UNITY_EDITOR && (UNITY_ANDROID || UNITY_IOS)
+        QualitySettings.vSyncCount = 0; 
+        int mobileRefreshRate = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+        Application.targetFrameRate = mobileRefreshRate > 0 ? mobileRefreshRate : 60;
+#else
+        // [핵심 수정] 에디터 환경에서는 수직동기화를 켜고 프레임 제한을 풀어 
+        // 엔진 내부 타이밍 루프와의 충돌로 인한 시간 경과성 프레임 드랍을 막습니다.
+        QualitySettings.vSyncCount = 1;
+        Application.targetFrameRate = -1;
+#endif
     }
 
     private void HandleMovement()
@@ -110,24 +125,32 @@ public class Player : MonoBehaviour
         Vector2 gamepadInput = Vector2.zero;
         Vector2 joystickInput = Vector2.zero;
 
-        if (Gamepad.current != null)
-            gamepadInput = Gamepad.current.leftStick.ReadValue();
+        if (currentGamepad != null)
+            gamepadInput = currentGamepad.leftStick.ReadValue();
 
         if (joystick != null)
             joystickInput = new Vector2(joystick.Horizontal, joystick.Vertical);
 
         Vector2 rawInput = gamepadInput.sqrMagnitude > joystickInput.sqrMagnitude ? gamepadInput : joystickInput;
+        Vector2 desiredMoveVector = Vector2.zero;
 
         if (rawInput.sqrMagnitude > 0.05f)
         {
-            Vector2 normalizedInput = rawInput.normalized;
-            moveVelocity = normalizedInput * moveSpeed;
-            lastMoveDirection = normalizedInput;
+            desiredMoveVector = rawInput.normalized;
+            lastMoveDirection = desiredMoveVector;
         }
         else
         {
             moveVelocity = Vector2.zero;
         }
+
+        Vector2 targetPosition = (Vector2)transform.position + desiredMoveVector * moveSpeed * Time.deltaTime;
+
+        targetPosition.x = Mathf.Clamp(targetPosition.x, minScreenBounds.x + characterPaddingX, maxScreenBounds.x - characterPaddingX);
+        targetPosition.y = Mathf.Clamp(targetPosition.y, minScreenBounds.y + characterPaddingY, maxScreenBounds.y - characterPaddingY);
+
+        rb.linearVelocity = Vector2.zero;
+        transform.position = targetPosition;
     }
 
     private void UpdateCharacterRotation()
@@ -166,26 +189,38 @@ public class Player : MonoBehaviour
         canDash = false;
         isDashing = true;
 
-        rigidbody.linearVelocity = Vector2.zero;
-        rigidbody.AddForce(lastMoveDirection * dashSpeed, ForceMode2D.Impulse);
+        // 관성이 끊기는 느낌을 없애기 위해 물리 속도로 직접 제어
+        rb.linearVelocity = lastMoveDirection * dashSpeed;
 
-        yield return new WaitForSeconds(dashDuration);
+        yield return dashDurationWait;
+        rb.linearVelocity = Vector2.zero;
         isDashing = false;
 
-        yield return new WaitForSeconds(dashCooldown);
+        yield return dashCooldownWait;
         canDash = true;
     }
 
     private bool CheckGamepadDash()
     {
-        if (Gamepad.current == null) return false;
+        if (currentGamepad == null) return false;
 
-        return Gamepad.current.buttonSouth.wasPressedThisFrame;
+        return currentGamepad.buttonSouth.wasPressedThisFrame;
+    }
+
+    private bool CheckGamepadAttack()
+    {
+
+        if (currentGamepad == null) return false;
+
+        return currentGamepad.buttonWest.wasPressedThisFrame;
     }
 
     public void Attack()
     {
+        if (Time.time < NextAttackTime) return;
         if (hitBoxPosition == null) return;
+
+        NextAttackTime = Time.time + attackCooldown;
 
         Vector2 attackPosition;
         if (isFlipped)
@@ -197,8 +232,10 @@ public class Player : MonoBehaviour
 
         RaycastHit2D[] hits = Physics2D.BoxCastAll(attackPosition, attackSize, currentAngle, Vector2.zero, 0, targetLayer);
 
+
         foreach (RaycastHit2D hit in hits)
         {
+
             if (hit.collider != null)
             {
                 IDamageable damageable = hit.collider.GetComponent<IDamageable>();
@@ -211,12 +248,11 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         if (hitBoxPosition == null) return;
 
         Gizmos.color = Color.red;
-
         Matrix4x4 rotationMatrix = Matrix4x4.TRS(hitBoxPosition.position, hitBoxPosition.rotation, Vector3.one);
         Vector3 relativePosition = isFlipped ? -Vector3.right * hitBoxDistance : Vector3.right * hitBoxDistance;
         Gizmos.matrix = rotationMatrix;

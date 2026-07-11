@@ -1,54 +1,64 @@
-using System.Collections;
 using UnityEngine;
 
 public class Fish : MonoBehaviour, IDamageable
 {
+    [Header("Components")]
+    private RespawnManager respawnManager;
+
+    [Header("Movement")]
+    private Transform myTransform;
     [SerializeField] public Transform bait;
     [SerializeField] private float moveSpeed = 3f;
-    private Vector2 startPosition;
-    public int hp = 2;
-    private RespawnManager respawnManager;
+
+    private int hp = 2;
+
+    private Vector2 startPosition; // temp
+
+    private void Awake()
+    {
+        myTransform = transform;
+    }
 
     private void Start()
     {
         respawnManager = RespawnManager.instance;
-        print(bait.position);
-        startPosition = new Vector2(transform.position.x, transform.position.y);
+        startPosition = (Vector2)transform.position; // temp
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         if (bait == null) return;
+        Movement();
+    }
 
-        transform.position = Vector3.MoveTowards(transform.position, bait.position, moveSpeed * Time.fixedDeltaTime);
+    private void Movement()
+    {
+        Vector3 currentPosition = myTransform.position;
+        Vector3 targetPosition = bait.position;
 
-        Vector3 direction = bait.position - transform.position;
+        myTransform.position = Vector2.MoveTowards(currentPosition, targetPosition, moveSpeed * Time.deltaTime);
 
-        if (direction != Vector3.zero)
+        Vector2 direction = targetPosition - currentPosition;
+
+        if (direction != Vector2.zero)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, angle - 90);
+            myTransform.rotation = Quaternion.Euler(0, 0, angle - 90);
         }
     }
 
     public void TakeDamage()
     {
-        print($"hit remain:{hp}hp");
         hp--;
 
         if (hp <= 0)
-        {
             Die();
-        }
     }
 
     private void Die()
     {
         if (respawnManager != null)
-        {
-            print("????");
             respawnManager.OnFishDied(startPosition);
-        }
 
         Destroy(gameObject);
     }
