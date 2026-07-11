@@ -1,9 +1,7 @@
-using System;
 using System.Collections;
-using Unity.VisualScripting;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
@@ -14,11 +12,12 @@ public class Player : MonoBehaviour
     private Rigidbody2D rigidbody;
     [SerializeField] private float moveSpeed = 5f;
     private Vector2 moveVelocity;
+    private bool isFlipped;
 
     [Header("Dash")]
     [SerializeField] private float dashSpeed = 30f;
     [SerializeField] private float dashCooldown = 0.5f;
-    private Vector2 lastMoveDirection;
+    private Vector2 lastMoveDirection = Vector2.right;
     private float dashDuration = 0.1f;
     private bool canDash = true;
     private bool isDashing = false;
@@ -31,6 +30,7 @@ public class Player : MonoBehaviour
 
     [Header("Attack")]
     [SerializeField] private Transform hitBoxPosition;
+    [SerializeField] private float hitBoxDistance = 1f;
     [SerializeField] private Vector2 attackSize = new Vector2(1f, 1f);
     [SerializeField] private LayerMask targetLayer;
 
@@ -46,6 +46,7 @@ public class Player : MonoBehaviour
         if (isDashing) return;
 
         HandleMovement();
+        UpdateCharacterRotation();
         ClampPosition();
 
         if (Input.GetKeyDown(KeyCode.Space) || CheckGamepadDash())
@@ -129,6 +130,30 @@ public class Player : MonoBehaviour
         }
     }
 
+    private void UpdateCharacterRotation()
+    {
+        float targetAngle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg;
+
+        Vector3 scale = transform.localScale;
+
+        isFlipped = lastMoveDirection.x < 0 ? true : false;
+
+
+        if (isFlipped)
+        {
+            scale.x = -Mathf.Abs(scale.x);
+            targetAngle += 180f;
+        }
+        else if (!isFlipped)
+        {
+            scale.x = Mathf.Abs(scale.x);
+        }
+
+        transform.localScale = scale;
+
+        transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+    }
+
     public void HandleDash()
     {
         if (!canDash || isDashing) return;
@@ -160,8 +185,18 @@ public class Player : MonoBehaviour
 
     public void Attack()
     {
-        RaycastHit2D[] hits = Physics2D.BoxCastAll((Vector2)hitBoxPosition.position, attackSize, 0, Vector2.zero, 0f, targetLayer);
-        print(hits);
+        if (hitBoxPosition == null) return;
+
+        Vector2 attackPosition;
+        if (isFlipped)
+            attackPosition = (Vector2)transform.position + (-(Vector2)transform.right * hitBoxDistance);
+        else
+            attackPosition = (Vector2)transform.position + ((Vector2)transform.right * hitBoxDistance);
+
+        float currentAngle = transform.eulerAngles.z;
+
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(attackPosition, attackSize, currentAngle, Vector2.zero, 0, targetLayer);
+
         foreach (RaycastHit2D hit in hits)
         {
             if (hit.collider != null)
@@ -178,6 +213,15 @@ public class Player : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.DrawWireCube(new Vector3(hitBoxPosition.position.x, hitBoxPosition.position.y, 0), attackSize);
+        if (hitBoxPosition == null) return;
+
+        Gizmos.color = Color.red;
+
+        Matrix4x4 rotationMatrix = Matrix4x4.TRS(hitBoxPosition.position, hitBoxPosition.rotation, Vector3.one);
+        Vector3 relativePosition = isFlipped ? -Vector3.right * hitBoxDistance : Vector3.right * hitBoxDistance;
+        Gizmos.matrix = rotationMatrix;
+
+        Gizmos.DrawWireCube(relativePosition, new Vector3(attackSize.x, attackSize.y, 0.1f));
+        Gizmos.matrix = Matrix4x4.identity;
     }
 }

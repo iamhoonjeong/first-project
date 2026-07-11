@@ -1,19 +1,17 @@
-using System;
 using System.Collections;
-using NUnit.Framework;
-using Unity.Mathematics;
 using UnityEngine;
 
 public class Fish : MonoBehaviour, IDamageable
 {
-    [SerializeField] private Transform bait;
+    [SerializeField] public Transform bait;
     [SerializeField] private float moveSpeed = 3f;
     private Vector2 startPosition;
-    [SerializeField] GameObject fishPrefab;
     public int hp = 2;
+    private RespawnManager respawnManager;
 
     private void Start()
     {
+        respawnManager = RespawnManager.instance;
         print(bait.position);
         startPosition = new Vector2(transform.position.x, transform.position.y);
     }
@@ -46,24 +44,12 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void Die()
     {
-
-        StartCoroutine(RespawnCoroutine());
-    }
-
-    private IEnumerator RespawnCoroutine()
-    {
-        GetComponent<SpriteRenderer>().enabled = false;
-        GetComponent<Collider2D>().enabled = false;
-        this.enabled = false; // FixedUpdate도 멈추게 스크립트 비활성화
-        yield return new WaitForSeconds(1f);
-        GameObject respawn = Instantiate(fishPrefab, startPosition, Quaternion.identity);
-
-        Fish newFish = respawn.GetComponent<Fish>();
-        if (newFish != null)
+        if (respawnManager != null)
         {
-            newFish.bait = this.bait;
-            newFish.fishPrefab = this.fishPrefab;
+            print("????");
+            respawnManager.OnFishDied(startPosition);
         }
+
         Destroy(gameObject);
     }
 }
