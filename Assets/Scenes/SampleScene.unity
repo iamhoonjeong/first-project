@@ -1019,7 +1019,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1525977342}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1206941512
 GameObject:
@@ -1397,8 +1397,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1105788611}
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1525977343
@@ -1796,7 +1795,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.14, y: 1.14, z: 1.14}
+  m_LocalScale: {x: 0.453492, y: 0.453492, z: 0.453492}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1948839538}
@@ -1850,7 +1849,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -6367560908665664636, guid: 2a6fb3d7e776746a6b86369602de6314, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5ec79685c988f4c67bc4663a07b14c5a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1987,12 +1986,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b5222ca28da41299b11a1b95f3eba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  moveSpeed: 5.5
+  moveSpeed: 5
   dashSpeed: 30
-  dashCooldown: 0.5
+  dashDuration: 0.1
+  dashCooldown: 0.3
   hitBoxPosition: {fileID: 1206941513}
   hitBoxDistance: 1
-  attackSize: {x: 1, y: 2.29}
+  hitBoxSize: {x: 1, y: 1.76}
   targetLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -2260,6 +2260,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1525977342}
+  - {fileID: 1105788611}
   - {fileID: 519420032}
   - {fileID: 1948839538}
   - {fileID: 1720805136}
