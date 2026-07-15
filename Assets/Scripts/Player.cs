@@ -1,13 +1,10 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
     [Header("Manager")]
     private GameManager gameManager;
-
-    [Header("Controllers")]
 
     [Header("Movement")]
     private Rigidbody2D rigidBody;
@@ -51,76 +48,65 @@ public class Player : MonoBehaviour
     {
         if (isDashing) return;
 
-        HandleMovement();
-        UpdateCharacterRotation();
+        Move();
+        // Rotate();
 
 
-        if (Input.GetKeyDown(KeyCode.Space) || CheckGamepadDash())
-        {
-            HandleDash();
-        }
+        if (gameManager.GamepadDashPressed())
+            Dash();
 
-        if (CheckGamepadAttack())
-        {
+        if (gameManager.GamepadAttackPressed())
             Attack();
-        }
     }
 
-    private void HandleMovement()
+    private void Move()
     {
-        Vector2 rawInput = gameManager.GetInputValue();
-        Vector2 desiredMoveVector = Vector2.zero;
+        Vector2 rawInput = gameManager.GetControllerValue();
+        Vector2 movingVector = Vector2.zero;
 
         if (rawInput.sqrMagnitude > 0.05f)
         {
-            desiredMoveVector = rawInput.normalized;
-            lastMoveDirection = desiredMoveVector;
+            movingVector = rawInput.normalized;
+            lastMoveDirection = movingVector;
         }
         else
-        {
             rigidBody.linearVelocity = Vector2.zero;
-        }
 
-        Vector2 targetPosition = (Vector2)transform.position + desiredMoveVector * moveSpeed * Time.deltaTime;
+        Vector2 targetPosition = (Vector2)transform.position + movingVector * moveSpeed * Time.deltaTime;
 
         targetPosition.x = Mathf.Clamp(targetPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
         targetPosition.y = Mathf.Clamp(targetPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
 
         rigidBody.linearVelocity = Vector2.zero;
         transform.position = targetPosition;
+
+        Rotate();
     }
 
-    private void UpdateCharacterRotation()
+    private void Rotate()
     {
         float targetAngle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg;
-
         Vector3 scale = transform.localScale;
-
-        isFlipped = lastMoveDirection.x < 0 ? true : false;
-
+        isFlipped = lastMoveDirection.x < 0;
 
         if (isFlipped)
         {
             scale.x = -Mathf.Abs(scale.x);
             targetAngle += 180f;
         }
-        else if (!isFlipped)
-        {
-            scale.x = Mathf.Abs(scale.x);
-        }
+        else if (!isFlipped) scale.x = Mathf.Abs(scale.x);
 
         transform.localScale = scale;
-
         transform.rotation = Quaternion.Euler(0, 0, targetAngle);
     }
 
-    public void HandleDash()
+    public void Dash()
     {
         if (!canDash || isDashing) return;
-        StartCoroutine(DashRoutine());
+        StartCoroutine(DashCoroutine());
     }
 
-    private IEnumerator DashRoutine()
+    private IEnumerator DashCoroutine()
     {
         canDash = false;
         isDashing = true;
@@ -135,71 +121,40 @@ public class Player : MonoBehaviour
         canDash = true;
     }
 
-    private bool CheckGamepadDash()
+    [ContextMenu("Set dash values")]
+    private void SetDashValues()
     {
-        if (gameManager.gamePad == null) return false;
-
-        return gameManager.gamePad.buttonSouth.wasPressedThisFrame;
-    }
-
-    private bool CheckGamepadAttack()
-    {
-
-        if (gameManager.gamePad == null) return false;
-
-        return gameManager.gamePad.buttonWest.wasPressedThisFrame;
+        dashDurationSeconds = new WaitForSeconds(dashDuration);
+        dashCooldownSeconds = new WaitForSeconds(dashCooldown);
     }
 
     public void Attack()
     {
-        if (Time.time < NextAttackTime) return;
         if (hitBoxPosition == null) return;
+        if (Time.time < NextAttackTime) return;
 
         NextAttackTime = Time.time + attackCooldown;
+        Vector2 attackDirection;
+        float attackAngle = transform.eulerAngles.z;
 
-        Vector2 attackPosition;
-        if (isFlipped)
-            attackPosition = (Vector2)transform.position + (-(Vector2)transform.right * hitBoxDistance);
-        else
-            attackPosition = (Vector2)transform.position + ((Vector2)transform.right * hitBoxDistance);
+        attackDirection = isFlipped ?
+        (Vector2)transform.position + (-(Vector2)transform.right * hitBoxDistance) :
+        (Vector2)transform.position + ((Vector2)transform.right * hitBoxDistance);
 
-        float currentAngle = transform.eulerAngles.z;
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(attackDirection, hitBoxSize, attackAngle, Vector2.zero, 0, targetLayer);
 
-        RaycastHit2D[] hits = Physics2D.BoxCastAll(attackPosition, hitBoxSize, currentAngle, Vector2.zero, 0, targetLayer);
-
-
-        foreach (RaycastHit2D hit in hits)
-        {
-
-            if (hit.collider != null)
-            {
-                IDamageable damageable = hit.collider.GetComponent<IDamageable>();
-
-                if (damageable != null)
-                {
-                    damageable.TakeDamage();
-                }
-            }
-        }
+        foreach (var hit in hits)
+            hit.collider?.GetComponent<IDamageable>()?.TakeDamage();
     }
 
     private void OnDrawGizmosSelected()
     {
         if (hitBoxPosition == null) return;
 
-        Gizmos.color = Color.red;
         Matrix4x4 rotationMatrix = Matrix4x4.TRS(hitBoxPosition.position, hitBoxPosition.rotation, Vector3.one);
         Vector3 relativePosition = isFlipped ? -Vector3.right * hitBoxDistance : Vector3.right * hitBoxDistance;
         Gizmos.matrix = rotationMatrix;
-
         Gizmos.DrawWireCube(relativePosition, new Vector3(hitBoxSize.x, hitBoxSize.y, 0.1f));
         Gizmos.matrix = Matrix4x4.identity;
-    }
-
-    [ContextMenu("Set dash values")]
-    private void SetDashValues()
-    {
-        dashDurationSeconds = new WaitForSeconds(dashDuration);
-        dashCooldownSeconds = new WaitForSeconds(dashCooldown);
     }
 }

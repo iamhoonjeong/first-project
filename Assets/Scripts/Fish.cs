@@ -2,63 +2,82 @@ using UnityEngine;
 
 public class Fish : MonoBehaviour, IDamageable
 {
-    [Header("Components")]
+    [Header("Manager")]
     private RespawnManager respawnManager;
 
     [Header("Movement")]
-    private Transform myTransform;
+    private Transform fishPosition;
     [SerializeField] public Transform bait;
     [SerializeField] private float moveSpeed = 3f;
+    private bool isFlipped;
 
-    private int hp = 2;
+    [Header("Animator")]
+    private SpriteRenderer sprite;
+    [SerializeField] private Sprite[] fishImages;
 
-    private Vector2 startPosition; // temp
+    [SerializeField] private int hp = 2;
+    private Vector2 startPosition; // Temporary line
 
     private void Awake()
     {
-        myTransform = transform;
+        fishPosition = transform;
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        sprite.sprite = fishImages[Random.Range(0, fishImages.Length)];
+
+        startPosition = (Vector2)transform.position; // Temporary line
     }
 
     private void Start()
     {
+        if (bait == null) bait = FindAnyObjectByType<Bait>().transform;
+
         respawnManager = RespawnManager.instance;
-        startPosition = (Vector2)transform.position; // temp
     }
 
     private void Update()
     {
         if (bait == null) return;
-        Movement();
+
+        Move();
     }
 
-    private void Movement()
+    private void Move()
     {
-        Vector3 currentPosition = myTransform.position;
-        Vector3 targetPosition = bait.position;
+        Vector2 currentFishPosition = fishPosition.position;
+        Vector2 baitPosition = bait.position;
+        Vector2 direction = baitPosition - currentFishPosition;
+        fishPosition.position = Vector2.MoveTowards(currentFishPosition, baitPosition, moveSpeed * Time.deltaTime);
 
-        myTransform.position = Vector2.MoveTowards(currentPosition, targetPosition, moveSpeed * Time.deltaTime);
+        if (direction != Vector2.zero) Rotate(direction);
+    }
 
-        Vector2 direction = targetPosition - currentPosition;
+    private void Rotate(Vector2 direction)
+    {
+        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Vector3 scale = transform.localScale;
+        isFlipped = direction.x < 0;
 
-        if (direction != Vector2.zero)
+        if (isFlipped)
         {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            myTransform.rotation = Quaternion.Euler(0, 0, angle - 90);
+            scale.x = -Mathf.Abs(scale.x);
+            targetAngle += 180f;
         }
+        else if (!isFlipped) scale.x = Mathf.Abs(scale.x);
+
+        transform.localScale = scale;
+        transform.rotation = Quaternion.Euler(0, 0, targetAngle);
     }
 
     public void TakeDamage()
     {
         hp--;
 
-        if (hp <= 0)
-            Die();
+        if (hp <= 0) Die();
     }
 
     private void Die()
     {
-        if (respawnManager != null)
-            respawnManager.OnFishDied(startPosition);
+        if (respawnManager != null) respawnManager.OnFishDied(startPosition);
 
         Destroy(gameObject);
     }

@@ -5,8 +5,8 @@ public class RespawnManager : MonoBehaviour
 {
     public static RespawnManager instance { get; private set; }
 
-    [SerializeField] private GameObject fishPrefab;
-    [SerializeField] private Transform bait;
+    [SerializeField] private GameObject basicFishPrefab;
+    [SerializeField] private Transform baitPosition;
     [SerializeField] private float spawnDelay = 1f;
 
     private void Awake()
@@ -22,12 +22,9 @@ public class RespawnManager : MonoBehaviour
         }
     }
 
-    public void OnFishDied(Vector2 position)
-    {
-        StartCoroutine(SpawnCoroutine(position));
-    }
+    public void OnFishDied(Vector2 position) => StartCoroutine(RespawnCoroutine(position));
 
-    private IEnumerator SpawnCoroutine(Vector2 position)
+    private IEnumerator RespawnCoroutine(Vector2 position)
     {
         yield return new WaitForSeconds(spawnDelay);
 
@@ -36,8 +33,8 @@ public class RespawnManager : MonoBehaviour
 
     private void SpawnFish(Vector2 position)
     {
-        GameObject newFish = Instantiate(fishPrefab, position, Quaternion.identity);
+        GameObject newFish = Instantiate(basicFishPrefab, position, Quaternion.identity);
         Fish fish = newFish.GetComponent<Fish>();
-        fish.bait = this.bait.transform;
+        fish.bait = baitPosition.transform;
     }
 }

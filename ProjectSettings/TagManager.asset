@@ -41,6 +41,18 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 1288124403
+    locked: 0
+  - name: Bait
+    uniqueID: 2023143261
+    locked: 0
+  - name: Fish
+    uniqueID: 3610337803
+    locked: 0
+  - name: Player
+    uniqueID: 908002623
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

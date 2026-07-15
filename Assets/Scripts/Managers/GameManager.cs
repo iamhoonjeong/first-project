@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -8,7 +9,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Controllers")]
     public FixedJoystick joystick { get; private set; }
-    public Gamepad gamePad { get; private set; }
+    public Gamepad gamepad { get; private set; }
 
     [Header("Screen")]
     public Vector2 minScreenBounds { get; private set; }
@@ -23,9 +24,7 @@ public class GameManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
         else
-        {
             Destroy(gameObject);
-        }
     }
 
     private void OnEnable()
@@ -35,7 +34,7 @@ public class GameManager : MonoBehaviour
         SetFrameRate();
         SceneManager.sceneLoaded += OnSceneLoaded;
         InputSystem.onDeviceChange += OnDeviceChange;
-        gamePad = Gamepad.current;
+        gamepad = Gamepad.current;
     }
 
     private void OnDisable()
@@ -49,13 +48,13 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         CalculateScreenBounds();
-        FindJoystickInScene();
+        GetJoystickInfo();
     }
 
     private void OnDeviceChange(InputDevice device, InputDeviceChange change)
     {
         if (device is Gamepad)
-            gamePad = (change == InputDeviceChange.Removed || change == InputDeviceChange.Disabled) ? null : Gamepad.current;
+            gamepad = (change == InputDeviceChange.Removed || change == InputDeviceChange.Disabled) ? null : Gamepad.current;
     }
 
     private void SetFrameRate()
@@ -70,22 +69,51 @@ public class GameManager : MonoBehaviour
     private void CalculateScreenBounds()
     {
         Camera mainCamera = Camera.main;
+
         if (mainCamera == null) return;
 
         minScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(0, 0, transform.position.z));
         maxScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, transform.position.z));
     }
 
-    private void FindJoystickInScene()
-    {
-        joystick = FindAnyObjectByType<FixedJoystick>();
-    }
+    private void GetJoystickInfo() => joystick = FindAnyObjectByType<FixedJoystick>();
 
-    public Vector2 GetInputValue()
+    public Vector2 GetControllerValue()
     {
-        Vector2 gamepadInput = gamePad != null ? gamePad.leftStick.ReadValue() : Vector2.zero;
         Vector2 joystickInput = joystick != null ? joystick.Direction : Vector2.zero;
+        Vector2 gamepadInput = gamepad != null ? gamepad.leftStick.ReadValue() : Vector2.zero;
 
         return gamepadInput.sqrMagnitude > joystickInput.sqrMagnitude ? gamepadInput : joystickInput;
+    }
+
+    public bool GamepadDashPressed()
+    {
+        if (gamepad == null) return false;
+
+        return gamepad.buttonSouth.wasPressedThisFrame;
+    }
+
+    public bool GamepadAttackPressed()
+    {
+        if (gamepad == null) return false;
+
+        return gamepad.buttonWest.wasPressedThisFrame;
+    }
+
+    public void TriggerVibration(float lowFrequency, float highFrequency, float duration)
+    {
+        if (gamepad == null) return;
+
+        gamepad.SetMotorSpeeds(lowFrequency, highFrequency);
+        StartCoroutine(StopVibration(duration, gamepad));
+
+        // gameManager.TriggerVibration(0.3f, 0.1f, 0.15f); Usage example
+    }
+
+    private IEnumerator StopVibration(float duration, Gamepad gamepad)
+    {
+        yield return new WaitForSeconds(duration);
+
+        gamepad?.ResetHaptics();
     }
 }
