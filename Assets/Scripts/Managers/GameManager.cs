@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     public static GameManager instance { get; private set; }
 
     [Header("Controllers")]
-    public FixedJoystick joystick { get; private set; }
+    public VariableJoystick joystick { get; private set; }
     public Gamepad gamepad { get; private set; }
 
     [Header("Screen")]
@@ -76,7 +76,7 @@ public class GameManager : MonoBehaviour
         maxScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, transform.position.z));
     }
 
-    private void GetJoystickInfo() => joystick = FindAnyObjectByType<FixedJoystick>();
+    private void GetJoystickInfo() => joystick = FindAnyObjectByType<VariableJoystick>();
 
     public Vector2 GetControllerValue()
     {

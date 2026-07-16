@@ -10,30 +10,49 @@ public class VariableJoystick : Joystick
     [SerializeField] private float moveThreshold = 1;
     [SerializeField] private JoystickType joystickType = JoystickType.Fixed;
 
+    [Header("Customs")]
+    private RectTransform rectTransform; // custom
+    private JoystickBackground joystickBackground; // custom
+    private Vector2 initialPosition; // custom
+
     private Vector2 fixedPosition = Vector2.zero;
 
     public void SetMode(JoystickType joystickType)
     {
         this.joystickType = joystickType;
-        if(joystickType == JoystickType.Fixed)
+        if (joystickType == JoystickType.Fixed)
         {
             background.anchoredPosition = fixedPosition;
             background.gameObject.SetActive(true);
         }
         else
-            background.gameObject.SetActive(false);
+            background.gameObject.SetActive(true); // custom
     }
+
+    private void Awake() // custom
+    { // custom
+        if (rectTransform == null) // custom
+            rectTransform = GetComponent<RectTransform>(); // custom
+
+        if (joystickBackground == null) // custom
+            joystickBackground = GetComponentInChildren<JoystickBackground>(); // custom
+    } // custom
 
     protected override void Start()
     {
         base.Start();
         fixedPosition = background.anchoredPosition;
+
+
+        rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x / 2, rectTransform.sizeDelta.y / 2); // custom
+        initialPosition = joystickBackground.transform.position; // custom
+
         SetMode(joystickType);
     }
 
     public override void OnPointerDown(PointerEventData eventData)
     {
-        if(joystickType != JoystickType.Fixed)
+        if (joystickType != JoystickType.Fixed)
         {
             background.anchoredPosition = ScreenPointToAnchoredPosition(eventData.position);
             background.gameObject.SetActive(true);
@@ -43,9 +62,11 @@ public class VariableJoystick : Joystick
 
     public override void OnPointerUp(PointerEventData eventData)
     {
-        if(joystickType != JoystickType.Fixed)
-            background.gameObject.SetActive(false);
-
+        if (joystickType != JoystickType.Fixed)
+        {
+            background.gameObject.SetActive(true); // custom
+            background.anchoredPosition = ScreenPointToAnchoredPosition(initialPosition); // custom
+        }
         base.OnPointerUp(eventData);
     }
 

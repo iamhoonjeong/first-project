@@ -68,17 +68,19 @@ public class Player : MonoBehaviour
         {
             movingVector = rawInput.normalized;
             lastMoveDirection = movingVector;
+
+            rigidBody.linearVelocity = movingVector * moveSpeed;
         }
         else
             rigidBody.linearVelocity = Vector2.zero;
 
-        Vector2 targetPosition = (Vector2)transform.position + movingVector * moveSpeed * Time.deltaTime;
+        Vector2 currentPosition = rigidBody.position;
 
-        targetPosition.x = Mathf.Clamp(targetPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
-        targetPosition.y = Mathf.Clamp(targetPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
+        float clampedX = Mathf.Clamp(currentPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
+        float clampedY = Mathf.Clamp(currentPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
 
-        rigidBody.linearVelocity = Vector2.zero;
-        transform.position = targetPosition;
+        if (currentPosition.x != clampedX || currentPosition.y != clampedY)
+            rigidBody.position = new Vector2(clampedX, clampedY);
 
         Rotate();
     }
