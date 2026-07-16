@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.EventSystems;
 
 public class VariableJoystick : Joystick
@@ -11,6 +12,8 @@ public class VariableJoystick : Joystick
     [SerializeField] private JoystickType joystickType = JoystickType.Fixed;
 
     [Header("Customs")]
+    private Canvas rootCanvas;
+    private RectTransform canvasTransform; // custom
     private RectTransform rectTransform; // custom
     private JoystickBackground joystickBackground; // custom
     private Vector2 initialPosition; // custom
@@ -31,6 +34,12 @@ public class VariableJoystick : Joystick
 
     private void Awake() // custom
     { // custom
+        if (rootCanvas == null) // custom
+        {
+            rootCanvas = GetComponentInParent<Canvas>(); // custom
+            canvasTransform = rootCanvas.GetComponent<RectTransform>(); // custom
+        }
+
         if (rectTransform == null) // custom
             rectTransform = GetComponent<RectTransform>(); // custom
 
@@ -43,7 +52,7 @@ public class VariableJoystick : Joystick
         base.Start();
         fixedPosition = background.anchoredPosition;
 
-
+        rectTransform.sizeDelta = new Vector2(canvasTransform.sizeDelta.x, canvasTransform.sizeDelta.y); // custom
         rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x / 2, rectTransform.sizeDelta.y / 2); // custom
         initialPosition = joystickBackground.transform.position; // custom
 
