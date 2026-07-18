@@ -2,6 +2,20 @@ using UnityEngine;
 
 public class Fish : MonoBehaviour, IDamageable
 {
+    /*
+    1. 동작 (IDLE)
+        1-1. 화면 밖에서 생성되어 화면 안쪽으로 유영 (반대쪽 벽 밖으로 나간 후 돌아와야 하는지는 구현 후 결정)
+    
+    2. 동작 (어그로)
+        2-1. 어그로 시작 시 아이콘 등장 시킨 후 물체로 돌진
+        2-2. 물체에 근접하면 먹을지 말지 고민하는 듯한 움직임
+        2-3. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
+
+    3. 레벨
+        3-1. 물고기별 체력 포인트가 미리 있어 플레이어의 공격 횟수만큼 버틸 수 있음
+        3-2. 체력이 0이되면 화면 밖으로 방출(때린 방향의 반대 방향으로)
+    */
+
     [Header("Manager")]
     private RespawnManager respawnManager;
 

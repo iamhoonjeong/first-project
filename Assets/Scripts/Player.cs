@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     private GameManager gameManager;
 
     [Header("Movement")]
-    private Rigidbody2D rigidBody;
+    private Rigidbody2D rigidbody;
     [SerializeField] private float moveSpeed = 5f;
     private bool isFlipped;
 
@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        if (rigidBody == null) rigidBody = GetComponent<Rigidbody2D>();
+        if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
     }
 
     private void Start()
@@ -49,7 +49,6 @@ public class Player : MonoBehaviour
         if (isDashing) return;
 
         Move();
-        // Rotate();
 
 
         if (gameManager.GamepadDashPressed())
@@ -69,18 +68,18 @@ public class Player : MonoBehaviour
             movingVector = rawInput.normalized;
             lastMoveDirection = movingVector;
 
-            rigidBody.linearVelocity = movingVector * moveSpeed;
+            rigidbody.linearVelocity = movingVector * moveSpeed;
         }
         else
-            rigidBody.linearVelocity = Vector2.zero;
+            rigidbody.linearVelocity = Vector2.zero;
 
-        Vector2 currentPosition = rigidBody.position;
+        Vector2 currentPosition = rigidbody.position;
 
         float clampedX = Mathf.Clamp(currentPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
         float clampedY = Mathf.Clamp(currentPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
 
         if (currentPosition.x != clampedX || currentPosition.y != clampedY)
-            rigidBody.position = new Vector2(clampedX, clampedY);
+            rigidbody.position = new Vector2(clampedX, clampedY);
 
         Rotate();
     }
@@ -113,10 +112,10 @@ public class Player : MonoBehaviour
         canDash = false;
         isDashing = true;
 
-        rigidBody.linearVelocity = lastMoveDirection * dashSpeed;
+        rigidbody.linearVelocity = lastMoveDirection * dashSpeed;
 
         yield return dashDurationSeconds;
-        rigidBody.linearVelocity = Vector2.zero;
+        rigidbody.linearVelocity = Vector2.zero;
         isDashing = false;
 
         yield return dashCooldownSeconds;

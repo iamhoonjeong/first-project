@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 51f40831142a04746bdcff1acbd0f99e
+guid: c307c9d4970544f6fab92c1138146b84
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5735316215117826670
-    second: normaltiltupchomp_0
+      213: 4640532961724340692
+    second: wearyswimup_0
   - first:
-      213: -8335466028300535587
-    second: normaltiltupchomp_1
+      213: -5415368553297896770
+    second: wearyswimup_1
   - first:
-      213: -6400586095878198061
-    second: normaltiltupchomp_2
+      213: 7089661870633080623
+    second: wearyswimup_2
   - first:
-      213: 2441134861127810852
-    second: normaltiltupchomp_3
+      213: -3344977546500582021
+    second: wearyswimup_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: normaltiltupchomp_0
+      name: wearyswimup_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 17
-        width: 34
-        height: 35
+        x: 14
+        y: 13
+        width: 29
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,62 +150,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e6ac2ace5bfe79f40800000000000000
-      internalID: 5735316215117826670
+      spriteID: 4d91210642c766040800000000000000
+      internalID: 4640532961724340692
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: normaltiltupchomp_1
+      name: wearyswimup_1
       rect:
         serializedVersion: 2
-        x: 81
-        y: 15
-        width: 33
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd87fc97fc9725c80800000000000000
-      internalID: -8335466028300535587
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: normaltiltupchomp_2
-      rect:
-        serializedVersion: 2
-        x: 146
-        y: 14
-        width: 30
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3dc20e88bdc8c27a0800000000000000
-      internalID: -6400586095878198061
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: normaltiltupchomp_3
-      rect:
-        serializedVersion: 2
-        x: 211
-        y: 15
+        x: 78
+        y: 12
         width: 31
         height: 35
       alignment: 0
@@ -216,8 +172,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 42f7856f837a0e120800000000000000
-      internalID: 2441134861127810852
+      spriteID: eba9bdc1efeb8d4b0800000000000000
+      internalID: -5415368553297896770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wearyswimup_2
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 13
+        width: 29
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2757b0a8e9836260800000000000000
+      internalID: 7089661870633080623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wearyswimup_3
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 12
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75dc27d4a04491d0800000000000000
+      internalID: -3344977546500582021
       vertices: []
       indices: 
       edges: []
@@ -236,10 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      normaltiltupchomp_0: 5735316215117826670
-      normaltiltupchomp_1: -8335466028300535587
-      normaltiltupchomp_2: -6400586095878198061
-      normaltiltupchomp_3: 2441134861127810852
+      wearyswimup_0: 4640532961724340692
+      wearyswimup_1: -5415368553297896770
+      wearyswimup_2: 7089661870633080623
+      wearyswimup_3: -3344977546500582021
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

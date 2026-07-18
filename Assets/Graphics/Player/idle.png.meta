@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: cf207555280b645e28ea99306079bfac
+guid: dcf04f6cfaa5b49ec8e02e6198c1e6c5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5822622947364679600
-    second: wearytiltdownchomp_0
+      213: 8413212916111015970
+    second: normalswim_0
   - first:
-      213: 6578656622903804323
-    second: wearytiltdownchomp_1
+      213: 1579708015389249617
+    second: normalswim_1
   - first:
-      213: -163683077406383540
-    second: wearytiltdownchomp_2
+      213: 2709274577441806415
+    second: normalswim_2
   - first:
-      213: -881538842243552958
-    second: wearytiltdownchomp_3
+      213: -5609155984255789882
+    second: normalswim_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,89 +135,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wearytiltdownchomp_0
+      name: idle_0
       rect:
         serializedVersion: 2
-        x: 15
-        y: 14
-        width: 36
-        height: 29
+        x: 0
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0bfa5b698bc1ec050800000000000000
-      internalID: 5822622947364679600
+      spriteID: 2208684729cb1c470800000000000000
+      internalID: 8413212916111015970
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdownchomp_1
+      name: idle_1
       rect:
         serializedVersion: 2
-        x: 80
-        y: 14
-        width: 36
-        height: 31
+        x: 64
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3a1c373e7551c4b50800000000000000
-      internalID: 6578656622903804323
+      spriteID: 1501d1202104ce510800000000000000
+      internalID: 1579708015389249617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdownchomp_2
+      name: idle_2
       rect:
         serializedVersion: 2
-        x: 145
-        y: 15
-        width: 34
-        height: 28
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c42237bbb1b7abdf0800000000000000
-      internalID: -163683077406383540
+      spriteID: f485a63bfd6499520800000000000000
+      internalID: 2709274577441806415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdownchomp_3
+      name: idle_3
       rect:
         serializedVersion: 2
-        x: 209
-        y: 15
-        width: 35
-        height: 30
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2492d54f71524c3f0800000000000000
-      internalID: -881538842243552958
+      spriteID: 6c45da4d9564822b0800000000000000
+      internalID: -5609155984255789882
       vertices: []
       indices: 
       edges: []
@@ -226,7 +226,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: de59cc695835749d5a2f0a5524732ec5
     internalID: 0
     vertices: []
     indices: 
@@ -234,12 +234,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      wearytiltdownchomp_0: 5822622947364679600
-      wearytiltdownchomp_1: 6578656622903804323
-      wearytiltdownchomp_2: -163683077406383540
-      wearytiltdownchomp_3: -881538842243552958
+      idle_0: 8413212916111015970
+      idle_1: 1579708015389249617
+      idle_2: 2709274577441806415
+      idle_3: -5609155984255789882
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

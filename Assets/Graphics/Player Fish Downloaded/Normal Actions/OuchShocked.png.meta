@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: c307c9d4970544f6fab92c1138146b84
+guid: 6746b463ed8344ac8b5638648fb04c94
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4640532961724340692
-    second: wearyswimup_0
+      213: -6553796712810347873
+    second: OuchShocked_0
   - first:
-      213: -5415368553297896770
-    second: wearyswimup_1
+      213: 8017567328214050849
+    second: OuchShocked_1
   - first:
-      213: 7089661870633080623
-    second: wearyswimup_2
+      213: -4869501702934910042
+    second: OuchShocked_2
   - first:
-      213: -3344977546500582021
-    second: wearyswimup_3
+      213: -4764276264180966984
+    second: OuchShocked_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,34 +135,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wearyswimup_0
+      name: OuchShocked_0
       rect:
         serializedVersion: 2
-        x: 14
-        y: 13
-        width: 29
-        height: 34
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d91210642c766040800000000000000
-      internalID: 4640532961724340692
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: wearyswimup_1
-      rect:
-        serializedVersion: 2
-        x: 78
-        y: 12
-        width: 31
+        x: 10
+        y: 15
+        width: 46
         height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -172,20 +150,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eba9bdc1efeb8d4b0800000000000000
-      internalID: -5415368553297896770
+      spriteID: f9201dafc9c3c05a0800000000000000
+      internalID: -6553796712810347873
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearyswimup_2
+      name: OuchShocked_1
       rect:
         serializedVersion: 2
-        x: 142
+        x: 74
+        y: 19
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128e9f0910f144f60800000000000000
+      internalID: 8017567328214050849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: OuchShocked_2
+      rect:
+        serializedVersion: 2
+        x: 140
         y: 13
-        width: 29
-        height: 34
+        width: 44
+        height: 38
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f2757b0a8e9836260800000000000000
-      internalID: 7089661870633080623
+      spriteID: 6aba76b300e0c6cb0800000000000000
+      internalID: -4869501702934910042
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearyswimup_3
+      name: OuchShocked_3
       rect:
         serializedVersion: 2
-        x: 206
-        y: 12
-        width: 31
-        height: 35
+        x: 202
+        y: 19
+        width: 43
+        height: 27
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b75dc27d4a04491d0800000000000000
-      internalID: -3344977546500582021
+      spriteID: 8b91baddaf3e1edb0800000000000000
+      internalID: -4764276264180966984
       vertices: []
       indices: 
       edges: []
@@ -236,10 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      wearyswimup_0: 4640532961724340692
-      wearyswimup_1: -5415368553297896770
-      wearyswimup_2: 7089661870633080623
-      wearyswimup_3: -3344977546500582021
+      OuchShocked_0: -6553796712810347873
+      OuchShocked_1: 8017567328214050849
+      OuchShocked_2: -4869501702934910042
+      OuchShocked_3: -4764276264180966984
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

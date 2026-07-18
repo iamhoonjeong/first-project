@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 0c93ddec036f4458c82cda7a0bf3e6ad
+guid: 8161d5255e2a84a43a4efcb055bc4920
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4248329355024867964
-    second: NormalTurning_0
+      213: -5136778123794152182
+    second: Fishieouch_0
   - first:
-      213: 9109660055641640243
-    second: NormalTurning_1
+      213: 965524863911196562
+    second: Fishieouch_1
   - first:
-      213: -8478829851673903605
-    second: NormalTurning_2
+      213: -3622636833462162790
+    second: Fishieouch_2
   - first:
-      213: 299294817121639203
-    second: NormalTurning_3
+      213: 513623591659710385
+    second: Fishieouch_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,34 +135,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NormalTurning_0
+      name: Fishieouch_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 17
-        width: 33
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c722f1f2a0915fa30800000000000000
-      internalID: 4248329355024867964
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NormalTurning_1
-      rect:
-        serializedVersion: 2
-        x: 70
-        y: 17
-        width: 28
+        x: 12
+        y: 18
+        width: 41
         height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -172,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 33dc5193e830c6e70800000000000000
-      internalID: 9109660055641640243
+      spriteID: a058041238f76b8b0800000000000000
+      internalID: -5136778123794152182
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NormalTurning_2
+      name: Fishieouch_1
       rect:
         serializedVersion: 2
-        x: 139
-        y: 16
-        width: 26
-        height: 31
+        x: 74
+        y: 19
+        width: 43
+        height: 26
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +172,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b0ebff33c25255a80800000000000000
-      internalID: -8478829851673903605
+      spriteID: 297fb378fbb366d00800000000000000
+      internalID: 965524863911196562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NormalTurning_3
+      name: Fishieouch_2
       rect:
         serializedVersion: 2
-        x: 205
-        y: 17
-        width: 35
-        height: 30
+        x: 140
+        y: 18
+        width: 41
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +194,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 32b96a9ec0f472400800000000000000
-      internalID: 299294817121639203
+      spriteID: a9aed375efec9bdc0800000000000000
+      internalID: -3622636833462162790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fishieouch_3
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 19
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b723217fe1c02700800000000000000
+      internalID: 513623591659710385
       vertices: []
       indices: 
       edges: []
@@ -236,10 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NormalTurning_0: 4248329355024867964
-      NormalTurning_1: 9109660055641640243
-      NormalTurning_2: -8478829851673903605
-      NormalTurning_3: 299294817121639203
+      Fishieouch_0: -5136778123794152182
+      Fishieouch_1: 965524863911196562
+      Fishieouch_2: -3622636833462162790
+      Fishieouch_3: 513623591659710385
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

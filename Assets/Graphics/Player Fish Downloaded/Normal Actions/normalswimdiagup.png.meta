@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 7e7143087de234185b063f32d973ba3d
+guid: d875218bdde9e407c8959b77655bbc16
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6722638471911107630
-    second: wearytiltdown_0
+      213: -5163892287790188918
+    second: normalswimdiagup_0
   - first:
-      213: 7224546257355952150
-    second: wearytiltdown_1
+      213: 3491008826774247168
+    second: normalswimdiagup_1
   - first:
-      213: 8592757514269316122
-    second: wearytiltdown_2
+      213: -4178945556006625338
+    second: normalswimdiagup_2
   - first:
-      213: 6501476999988619719
-    second: wearytiltdown_3
+      213: 6479618286179851388
+    second: normalswimdiagup_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: wearytiltdown_0
+      name: normalswimdiagup_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 14
-        width: 34
-        height: 29
+        x: 19
+        y: 78
+        width: 29
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2d31d588de364b2a0800000000000000
-      internalID: -6722638471911107630
+      spriteID: a86f2efd25b2658b0800000000000000
+      internalID: -5163892287790188918
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdown_1
+      name: normalswimdiagup_1
       rect:
         serializedVersion: 2
-        x: 81
-        y: 14
-        width: 35
-        height: 31
+        x: 83
+        y: 79
+        width: 31
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,20 +172,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 61054153b8eb24460800000000000000
-      internalID: 7224546257355952150
+      spriteID: 007d1a3280e827030800000000000000
+      internalID: 3491008826774247168
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdown_2
+      name: normalswimdiagup_2
       rect:
         serializedVersion: 2
-        x: 145
-        y: 14
-        width: 34
-        height: 29
+        x: 19
+        y: 17
+        width: 32
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a14571fce6b9f3770800000000000000
-      internalID: 8592757514269316122
+      spriteID: 6cf178668276106c0800000000000000
+      internalID: -4178945556006625338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: wearytiltdown_3
+      name: normalswimdiagup_3
       rect:
         serializedVersion: 2
-        x: 209
-        y: 14
-        width: 35
-        height: 31
+        x: 83
+        y: 15
+        width: 31
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7c9a1bb92e2e93a50800000000000000
-      internalID: 6501476999988619719
+      spriteID: c7c10e3308a3ce950800000000000000
+      internalID: 6479618286179851388
       vertices: []
       indices: 
       edges: []
@@ -236,10 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      wearytiltdown_0: -6722638471911107630
-      wearytiltdown_1: 7224546257355952150
-      wearytiltdown_2: 8592757514269316122
-      wearytiltdown_3: 6501476999988619719
+      normalswimdiagup_0: -5163892287790188918
+      normalswimdiagup_1: 3491008826774247168
+      normalswimdiagup_2: -4178945556006625338
+      normalswimdiagup_3: 6479618286179851388
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

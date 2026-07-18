@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: f7e504ff5c7bc4f5f92c91cc790534e4
+guid: 5f880f02b740c49ef8f171b80c96c0a2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -120988803560629587
-    second: normalchomp_0
+      213: -4772423620013736969
+    second: wearychompup_0
   - first:
-      213: -9110942354948058480
-    second: normalchomp_1
+      213: -1058823608897150488
+    second: wearychompup_1
   - first:
-      213: -1413867428502301730
-    second: normalchomp_2
+      213: 6136291765781128244
+    second: wearychompup_2
   - first:
-      213: -1687590955534785662
-    second: normalchomp_3
+      213: 5480420579898752553
+    second: wearychompup_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -84,7 +84,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,13 +135,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: normalchomp_0
+      name: wearychompup_0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 83
-        width: 39
-        height: 27
+        x: 15
+        y: 13
+        width: 28
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +150,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: daa18fdf259225ef0800000000000000
-      internalID: -120988803560629587
+      spriteID: 7fbb563c002f4cdb0800000000000000
+      internalID: -4772423620013736969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: normalchomp_1
+      name: wearychompup_1
       rect:
         serializedVersion: 2
-        x: 77
-        y: 83
-        width: 40
-        height: 26
+        x: 78
+        y: 12
+        width: 31
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,20 +172,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0929244333e6f8180800000000000000
-      internalID: -9110942354948058480
+      spriteID: 8e163ef998d4e41f0800000000000000
+      internalID: -1058823608897150488
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: normalchomp_2
+      name: wearychompup_2
       rect:
         serializedVersion: 2
-        x: 13
-        y: 19
-        width: 39
-        height: 27
+        x: 142
+        y: 13
+        width: 29
+        height: 36
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +194,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed310a4901fe06ce0800000000000000
-      internalID: -1413867428502301730
+      spriteID: 434e98979dc782550800000000000000
+      internalID: 6136291765781128244
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: normalchomp_3
+      name: wearychompup_3
       rect:
         serializedVersion: 2
-        x: 77
-        y: 19
-        width: 40
-        height: 27
+        x: 207
+        y: 12
+        width: 30
+        height: 35
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +216,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 283ef2997f87498e0800000000000000
-      internalID: -1687590955534785662
+      spriteID: 92efa9c1b7d5e0c40800000000000000
+      internalID: 5480420579898752553
       vertices: []
       indices: 
       edges: []
@@ -236,10 +236,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      normalchomp_0: -120988803560629587
-      normalchomp_1: -9110942354948058480
-      normalchomp_2: -1413867428502301730
-      normalchomp_3: -1687590955534785662
+      wearychompup_0: -4772423620013736969
+      wearychompup_1: -1058823608897150488
+      wearychompup_2: 6136291765781128244
+      wearychompup_3: 5480420579898752553
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
