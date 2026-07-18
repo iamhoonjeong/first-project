@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public class Player : MonoBehaviour
     private Rigidbody2D rigidbody;
     [SerializeField] private float moveSpeed = 5f;
     private bool isFlipped;
+    private Vector2 moveInput;
 
     [Header("Dash")]
     [SerializeField] private float dashSpeed = 30f;
@@ -27,11 +29,11 @@ public class Player : MonoBehaviour
     [SerializeField] private Vector2 hitBoxSize = new Vector2(1f, 1f);
     [SerializeField] private LayerMask targetLayer;
     private float attackCooldown = 0.05f;
-    private float NextAttackTime;
+    private float nextAttackTime;
 
     [Header("Character size offset")]
-    private float characterPaddingX = 0.5f;
-    private float characterPaddingY = 0.5f;
+    [SerializeField] private float characterPaddingX = 0.5f;
+    [SerializeField] private float characterPaddingY = 0.5f;
 
     private void Awake()
     {
@@ -48,8 +50,7 @@ public class Player : MonoBehaviour
     {
         if (isDashing) return;
 
-        Move();
-
+        HandleInput();
 
         if (gameManager.GamepadDashPressed())
             Dash();
@@ -58,46 +59,71 @@ public class Player : MonoBehaviour
             Attack();
     }
 
-    private void Move()
+    private void FixedUpdate()
+    {
+        if (isDashing) return;
+
+        ProcessMovement();
+    }
+
+    private void HandleInput()
     {
         Vector2 rawInput = gameManager.GetControllerValue();
-        Vector2 movingVector = Vector2.zero;
 
         if (rawInput.sqrMagnitude > 0.05f)
         {
-            movingVector = rawInput.normalized;
-            lastMoveDirection = movingVector;
+            moveInput = rawInput.normalized;
 
-            rigidbody.linearVelocity = movingVector * moveSpeed;
+            if (Vector2.Distance(lastMoveDirection, moveInput) > 0.02f)
+            {
+                lastMoveDirection = moveInput;
+                Rotate();
+            }
         }
         else
+            moveInput = Vector2.zero;
+    }
+
+    private void ProcessMovement()
+    {
+        rigidbody.linearVelocity = moveInput * moveSpeed;
+
+        Vector2 nextPosition = rigidbody.position + rigidbody.linearVelocity * Time.fixedDeltaTime;
+
+        float clampedXPosition = Mathf.Clamp(nextPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
+        float clampedYPosition = Mathf.Clamp(nextPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
+
+        if (nextPosition.x != clampedXPosition || nextPosition.y != clampedYPosition)
+        {
             rigidbody.linearVelocity = Vector2.zero;
-
-        Vector2 currentPosition = rigidbody.position;
-
-        float clampedX = Mathf.Clamp(currentPosition.x, gameManager.minScreenBounds.x + characterPaddingX, gameManager.maxScreenBounds.x - characterPaddingX);
-        float clampedY = Mathf.Clamp(currentPosition.y, gameManager.minScreenBounds.y + characterPaddingY, gameManager.maxScreenBounds.y - characterPaddingY);
-
-        if (currentPosition.x != clampedX || currentPosition.y != clampedY)
-            rigidbody.position = new Vector2(clampedX, clampedY);
-
-        Rotate();
+            rigidbody.position = new Vector2(clampedXPosition, clampedYPosition);
+        }
     }
 
     private void Rotate()
     {
-        float targetAngle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg;
         Vector3 scale = transform.localScale;
-        isFlipped = lastMoveDirection.x < 0;
+
+        bool shouldFlip = lastMoveDirection.x < -0.01f;
+
+        if (shouldFlip && !isFlipped)
+        {
+            isFlipped = true;
+            scale.x = -Mathf.Abs(scale.x);
+            transform.localScale = scale;
+        }
+        else if (!shouldFlip && isFlipped)
+        {
+            isFlipped = false;
+            scale.x = Mathf.Abs(scale.x);
+            transform.localScale = scale;
+        }
+
+        float targetAngle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg;
 
         if (isFlipped)
-        {
-            scale.x = -Mathf.Abs(scale.x);
             targetAngle += 180f;
-        }
-        else if (!isFlipped) scale.x = Mathf.Abs(scale.x);
 
-        transform.localScale = scale;
         transform.rotation = Quaternion.Euler(0, 0, targetAngle);
     }
 
@@ -132,15 +158,14 @@ public class Player : MonoBehaviour
     public void Attack()
     {
         if (hitBoxPosition == null) return;
-        if (Time.time < NextAttackTime) return;
+        if (Time.time < nextAttackTime) return;
 
-        NextAttackTime = Time.time + attackCooldown;
-        Vector2 attackDirection;
+        nextAttackTime = Time.time + attackCooldown;
         float attackAngle = transform.eulerAngles.z;
 
-        attackDirection = isFlipped ?
-        (Vector2)transform.position + (-(Vector2)transform.right * hitBoxDistance) :
-        (Vector2)transform.position + ((Vector2)transform.right * hitBoxDistance);
+        Vector2 attackDirection = isFlipped ?
+            (Vector2)transform.position + (-(Vector2)transform.right * hitBoxDistance) :
+            (Vector2)transform.position + ((Vector2)transform.right * hitBoxDistance);
 
         RaycastHit2D[] hits = Physics2D.BoxCastAll(attackDirection, hitBoxSize, attackAngle, Vector2.zero, 0, targetLayer);
 

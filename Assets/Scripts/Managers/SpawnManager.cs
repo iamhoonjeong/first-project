@@ -3,9 +3,9 @@ using System.Collections;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class RespawnManager : MonoBehaviour
+public class SpawnManager : MonoBehaviour
 {
-    public static RespawnManager instance { get; private set; }
+    public static SpawnManager instance { get; private set; }
     public static event Action<Transform, Transform> OnBaitsSpawned;
 
     private Camera mainCamera;
@@ -15,10 +15,14 @@ public class RespawnManager : MonoBehaviour
     [Range(0f, 0.5f)][SerializeField] private float screenPaddingPercent = 0.15f;
     [SerializeField] private float minimumDistance = 3f;
 
+    private Transform firstBaitTransform;
+    private Transform secondBaitTransform;
+
     [Header("Fish Settings")]
     [SerializeField] private GameObject basicFishPrefab;
     [SerializeField] private Transform baitPosition;
     [SerializeField] private float spawnDelay = 1f;
+
 
     private void Awake()
     {
@@ -58,7 +62,7 @@ public class RespawnManager : MonoBehaviour
         float rightPadding = mainCamera.ViewportToWorldPoint(new Vector3(1f - screenPaddingPercent, 0f, 0f)).x;
 
         float firstBaitXPosition = Random.Range(leftPadding, rightPadding);
-        float SecondBaitXPosition = 0f;
+        float SecondBaitXPosition;
 
         float forbiddenLeft = firstBaitXPosition - minimumDistance;
         float forbiddenRight = firstBaitXPosition + minimumDistance;
@@ -87,16 +91,30 @@ public class RespawnManager : MonoBehaviour
             SecondBaitXPosition = (firstBaitXPosition < screenCenter) ? rightPadding : leftPadding;
         }
 
-        Bait baitA = Instantiate(baitPrefab);
-        Bait baitB = Instantiate(baitPrefab);
+        StartCoroutine(BaitSpawnCoroutine(1f, firstBaitXPosition, originalYPosition, "Bait_First", (spawnedBait) => firstBaitTransform = spawnedBait.transform));
 
-        baitA.InitBaitPosition(firstBaitXPosition, originalYPosition);
-        baitB.InitBaitPosition(SecondBaitXPosition, originalYPosition);
+        StartCoroutine(BaitSpawnCoroutine(1.5f, SecondBaitXPosition, originalYPosition, "Bait_Second", (spawnedBait) =>
+        {
+            secondBaitTransform = spawnedBait.transform;
+            CheckAndInvokeEvent();
+        }));
+    }
 
-        baitA.name = "Bait_First";
-        baitB.name = "Bait_Second";
+    private IEnumerator BaitSpawnCoroutine(float delay, float xPosition, float yPosition, string name = "", System.Action<Bait> onComplete = null)
+    {
+        yield return new WaitForSeconds(delay);
 
-        OnBaitsSpawned?.Invoke(baitA.transform, baitB.transform);
+        Bait bait = Instantiate(baitPrefab);
+        bait.InitBaitPosition(xPosition, yPosition);
+        bait.name = name;
+
+        onComplete?.Invoke(bait);
+    }
+
+    private void CheckAndInvokeEvent()
+    {
+        if (firstBaitTransform != null && secondBaitTransform != null)
+            OnBaitsSpawned?.Invoke(firstBaitTransform, secondBaitTransform);
     }
 
     private void SpawnFish(Vector2 position)

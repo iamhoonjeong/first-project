@@ -5,7 +5,7 @@ public class Bait : MonoBehaviour
     [Header("Components")]
     private Rigidbody2D rigidbody;
     private LineRenderer line;
-    private Camera mainCamara;
+    private Camera mainCamera;
 
     [Header("Target Position")]
     [SerializeField] private float targetPosition;
@@ -26,7 +26,7 @@ public class Bait : MonoBehaviour
     private float currentCurveOffset = 0f;
 
     [Header("Random X Position")]
-    [Range(0f, 0.4f)][SerializeField] private float screenPaddingPercent = 0.15f; // 0.1f = 10% Screen size
+    [Range(0f, 0.4f)][SerializeField] private float screenPaddingPercent = 0.15f;
 
     private Vector2 lineStartPosition;
     private Vector2 lineEndPosition;
@@ -38,7 +38,7 @@ public class Bait : MonoBehaviour
     {
         rigidbody = GetComponent<Rigidbody2D>();
         line = GetComponent<LineRenderer>();
-        mainCamara = Camera.main;
+        mainCamera = Camera.main;
 
         InitialValuesSettings();
         InitialLineSettings();
@@ -46,8 +46,21 @@ public class Bait : MonoBehaviour
 
     private void Update()
     {
-        BaitMovements();
+        UpdateTimers();
         DrawLine();
+    }
+
+    private void FixedUpdate()
+    {
+        BaitMovements();
+    }
+
+    private void UpdateTimers()
+    {
+        if (!isFloating) return;
+
+        horizontalTimer += Time.deltaTime * horizontalSpeed;
+        verticalTimer += Time.deltaTime * verticalSpeed;
     }
 
     private void BaitMovements()
@@ -84,15 +97,12 @@ public class Bait : MonoBehaviour
 
     private void MovementWhileFloating(Vector2 currentPosition)
     {
-        horizontalTimer += Time.deltaTime * horizontalSpeed;
-        verticalTimer += Time.deltaTime * verticalSpeed;
-
         float waveX = Mathf.Sin(horizontalTimer * 0.5f) * 0.6f + (Mathf.PerlinNoise(horizontalTimer, 0f) * 2f - 1f) * 0.4f;
 
         if (Random.value < twitchChance)
             twitchOffset = Random.Range(-1f, 1f) * horizontalForce * 0.5f;
 
-        twitchOffset = Mathf.Lerp(twitchOffset, 0f, Time.deltaTime * 3f);
+        twitchOffset = Mathf.Lerp(twitchOffset, 0f, Time.fixedDeltaTime * 3f);
 
         float distanceX = lineEndPosition.x - currentPosition.x;
         float targetVelocityX = (distanceX * 2f) + (waveX * horizontalForce) + twitchOffset;
@@ -107,7 +117,8 @@ public class Bait : MonoBehaviour
             rigidbody.position = new Vector2(currentPosition.x, targetYPosition);
 
         float desiredOffset = -targetVelocityX * curveStrength * 0.2f;
-        currentCurveOffset = Mathf.Lerp(currentCurveOffset, desiredOffset, Time.deltaTime * 5f);
+
+        currentCurveOffset = Mathf.Lerp(currentCurveOffset, desiredOffset, Time.fixedDeltaTime * 5f);
     }
 
     private void DrawLine()
@@ -116,8 +127,8 @@ public class Bait : MonoBehaviour
 
         float lineStartPositionY = 2f;
 
-        if (mainCamara != null)
-            lineStartPositionY = mainCamara.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f)).y + 2f;
+        if (mainCamera != null)
+            lineStartPositionY = mainCamera.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f)).y + 2f;
 
         Vector2 lineStartPoint = new Vector2(lineStartPosition.x, lineStartPositionY);
         Vector2 lineEndPoint = rigidbody.position;
@@ -171,8 +182,8 @@ public class Bait : MonoBehaviour
 
     private void SetRandomXPosition()
     {
-        float leftPadding = mainCamara.ViewportToWorldPoint(new Vector3(screenPaddingPercent, 0f, 0f)).x;
-        float rightPadding = mainCamara.ViewportToWorldPoint(new Vector3(1f - screenPaddingPercent, 0f, 0f)).x;
+        float leftPadding = mainCamera.ViewportToWorldPoint(new Vector3(screenPaddingPercent, 0f, 0f)).x;
+        float rightPadding = mainCamera.ViewportToWorldPoint(new Vector3(1f - screenPaddingPercent, 0f, 0f)).x;
         float randomXPosition = Random.Range(leftPadding, rightPadding);
 
         rigidbody.position = new Vector2(randomXPosition, transform.position.y);

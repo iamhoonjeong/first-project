@@ -801,7 +801,7 @@ GameObject:
   - component: {fileID: 1105788611}
   - component: {fileID: 1105788610}
   m_Layer: 0
-  m_Name: Respawn Manager
+  m_Name: Spawn Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

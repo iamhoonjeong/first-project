@@ -17,7 +17,7 @@ public class Fish : MonoBehaviour, IDamageable
     */
 
     [Header("Manager")]
-    private RespawnManager respawnManager;
+    private SpawnManager spawnManager;
 
     [Header("Movement")]
     private Transform fishPosition;
@@ -48,17 +48,17 @@ public class Fish : MonoBehaviour, IDamageable
         if (allBaits.Length > 0)
             bait = allBaits[Random.Range(0, allBaits.Length)].transform;
 
-        respawnManager = RespawnManager.instance;
+        spawnManager = SpawnManager.instance;
     }
 
     private void OnEnable()
     {
-        RespawnManager.OnBaitsSpawned += AssignRandomBait;
+        SpawnManager.OnBaitsSpawned += AssignRandomBait;
     }
 
     private void OnDisable()
     {
-        RespawnManager.OnBaitsSpawned -= AssignRandomBait;
+        SpawnManager.OnBaitsSpawned -= AssignRandomBait;
     }
     private void AssignRandomBait(Transform baitA, Transform baitB)
     {
@@ -114,7 +114,7 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void Die()
     {
-        if (respawnManager != null) respawnManager.OnFishDied(startPosition);
+        if (spawnManager != null) spawnManager.OnFishDied(startPosition);
 
         Destroy(gameObject);
     }
