@@ -42,9 +42,6 @@ public class Bait : MonoBehaviour
 
         InitialValuesSettings();
         InitialLineSettings();
-        SetRandomXPosition();
-
-        lineStartPosition = rigidbody.position;
     }
 
     private void Update()
@@ -160,6 +157,16 @@ public class Bait : MonoBehaviour
         line.positionCount = lineSegmentCount;
         line.startWidth = line.endWidth = lineWidth;
         line.useWorldSpace = true;
+    }
+
+    public void InitBaitPosition(float spawnXPosition, float spawnYPosition)
+    {
+        if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
+
+        transform.position = new Vector2(spawnXPosition, spawnYPosition);
+        rigidbody.position = transform.position;
+
+        lineStartPosition = rigidbody.position;
     }
 
     private void SetRandomXPosition()

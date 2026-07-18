@@ -43,9 +43,26 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void Start()
     {
-        if (bait == null) bait = FindAnyObjectByType<Bait>().transform;
+        Bait[] allBaits = FindObjectsByType<Bait>(FindObjectsInactive.Exclude);
+
+        if (allBaits.Length > 0)
+            bait = allBaits[Random.Range(0, allBaits.Length)].transform;
 
         respawnManager = RespawnManager.instance;
+    }
+
+    private void OnEnable()
+    {
+        RespawnManager.OnBaitsSpawned += AssignRandomBait;
+    }
+
+    private void OnDisable()
+    {
+        RespawnManager.OnBaitsSpawned -= AssignRandomBait;
+    }
+    private void AssignRandomBait(Transform baitA, Transform baitB)
+    {
+        bait = (Random.value < 0.5f) ? baitA : baitB;
     }
 
     private void Update()
@@ -62,7 +79,13 @@ public class Fish : MonoBehaviour, IDamageable
         Vector2 direction = baitPosition - currentFishPosition;
         fishPosition.position = Vector2.MoveTowards(currentFishPosition, baitPosition, moveSpeed * Time.deltaTime);
 
-        if (direction != Vector2.zero) Rotate(direction);
+        float distance = Vector2.Distance(baitPosition, currentFishPosition);
+
+        if (distance < 0.8f)
+            fishPosition.position = currentFishPosition;
+
+        if (direction != Vector2.zero)
+            Rotate(direction);
     }
 
     private void Rotate(Vector2 direction)
