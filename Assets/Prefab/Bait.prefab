@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 11.88, z: 0}
-  m_LocalScale: {x: 0.11, y: 0.11, z: 0.11}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -219,9 +219,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2023143261
   m_SortingLayer: 2
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 84487d73ca4b791498332d8f6858417f, type: 3}
+  m_Sprite: {fileID: 5294414212193851406, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -246,12 +246,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   targetPosition: 0
   dropSpeed: 8
-  horizontalForce: 0.5
-  horizontalSpeed: 1.5
-  verticalForce: 0.08
-  verticalSpeed: 2.5
+  horizontalForce: 0
+  horizontalSpeed: 0
+  verticalForce: 0
+  verticalSpeed: 0
   twitchChance: 0.02
   lineWidth: 0.05
-  curveStrength: 0.5
+  curveStrength: 0
   lineSegmentCount: 30
-  screenPaddingPercent: 0.1
+  screenPaddingPercent: 0.15

@@ -8,25 +8,25 @@ public class Bait : MonoBehaviour
     private Camera mainCamara;
 
     [Header("Target Position")]
-    [SerializeField] private float targetPosition = 0f;
+    [SerializeField] private float targetPosition;
     [SerializeField] private float dropSpeed = 8f;
 
     [Header("Floating")]
-    [SerializeField] private float horizontalForce = 0.5f;
-    [SerializeField] private float horizontalSpeed = 1.5f;
-    [SerializeField] private float verticalForce = 0.08f;
-    [SerializeField] private float verticalSpeed = 2.5f;
+    [SerializeField] private float horizontalForce;
+    [SerializeField] private float horizontalSpeed;
+    [SerializeField] private float verticalForce;
+    [SerializeField] private float verticalSpeed;
     [Range(0.01f, 1f)][SerializeField] private float twitchChance = 0.02f;
     private float twitchOffset = 0f;
 
     [Header("Line Settings")]
     [SerializeField] private float lineWidth = 0.05f;
-    [SerializeField] private float curveStrength = 0.5f;
+    [SerializeField] private float curveStrength;
     [SerializeField] private int lineSegmentCount = 30;
     private float currentCurveOffset = 0f;
 
     [Header("Random X Position")]
-    [Range(0f, 0.4f)][SerializeField] private float screenPaddingPercent = 0.1f; // 0.1f = 10% Screen size
+    [Range(0f, 0.4f)][SerializeField] private float screenPaddingPercent = 0.15f; // 0.1f = 10% Screen size
 
     private Vector2 lineStartPosition;
     private Vector2 lineEndPosition;
@@ -40,12 +40,12 @@ public class Bait : MonoBehaviour
         line = GetComponent<LineRenderer>();
         mainCamara = Camera.main;
 
+        InitialValuesSettings();
         InitialLineSettings();
         SetRandomXPosition();
 
         lineStartPosition = rigidbody.position;
     }
-
 
     private void Update()
     {
@@ -120,7 +120,7 @@ public class Bait : MonoBehaviour
         float lineStartPositionY = 2f;
 
         if (mainCamara != null)
-            lineStartPositionY = mainCamara.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f)).y + 0.5f;
+            lineStartPositionY = mainCamara.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f)).y + 2f;
 
         Vector2 lineStartPoint = new Vector2(lineStartPosition.x, lineStartPositionY);
         Vector2 lineEndPoint = rigidbody.position;
@@ -142,6 +142,17 @@ public class Bait : MonoBehaviour
             Vector2 point = (startWeight * lineStartPoint) + (2f * remainRatio * progressRatio * lineMiddlePoint) + (endWeight * lineEndPoint);
             line.SetPosition(i, point);
         }
+    }
+
+    private void InitialValuesSettings()
+    {
+        targetPosition = Random.Range(-3f, 3.5f);
+        dropSpeed = Random.Range(9f, 17f);
+        horizontalForce = Random.Range(0.5f, 1.5f);
+        horizontalSpeed = Random.Range(0.8f, 2f);
+        verticalForce = Random.Range(0.08f, 0.45f);
+        verticalSpeed = Random.Range(0.8f, 2.5f);
+        curveStrength = Random.Range(0.5f, 2f);
     }
 
     private void InitialLineSettings()
