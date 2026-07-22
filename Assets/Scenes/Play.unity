@@ -261,10 +261,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (11)
@@ -364,10 +360,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 515518522}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.04809, y: 4.15558, z: 0}
-  m_LocalScale: {x: 4.9171, y: 4.9171, z: 4.9171}
-  m_ConstrainProportionsScale: 0
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.83, z: 0}
+  m_LocalScale: {x: 3.2, y: 3.2, z: 3.2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1133846362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -418,10 +414,6 @@ PrefabInstance:
     - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
@@ -772,10 +764,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (2)
@@ -820,7 +808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnManager
   baitPrefab: {fileID: 31036528248645795, guid: 1fb44f9515c064a7d935a89c9158c664, type: 3}
-  screenPaddingPercent: 0.15
+  screenPaddingPercent: 0.2
   minimumDistance: 3
   basicFishPrefab: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
   baitPosition: {fileID: 0}
@@ -865,7 +853,7 @@ Transform:
   m_GameObject: {fileID: 1133846361}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.04809, y: -4.15558, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1111,10 +1099,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1326120052}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11.04809, y: -1.7944198, z: 0}
-  m_LocalScale: {x: 1.6682, y: 1.6682, z: 1.6682}
-  m_ConstrainProportionsScale: 0
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -6.19, z: 0}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1133846362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1316,10 +1304,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (9)
@@ -1469,10 +1453,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (1)
@@ -1534,10 +1514,6 @@ PrefabInstance:
     - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
@@ -1704,10 +1680,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (10)
@@ -1770,10 +1742,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (7)
@@ -1835,10 +1803,6 @@ PrefabInstance:
     - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
@@ -2096,10 +2060,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (3)
@@ -2171,6 +2131,8 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 128
+  characterPaddingX: 0.5
+  characterPaddingY: 0.5
 --- !u!50 &1948839540
 Rigidbody2D:
   serializedVersion: 5
@@ -2246,10 +2208,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name
       value: BasicFish (8)
@@ -2316,10 +2274,6 @@ PrefabInstance:
     - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 910485612814589722, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6371554767766882212, guid: 6df4bbc9c8eec4f9c884a678c04abef9, type: 3}
       propertyPath: m_Name

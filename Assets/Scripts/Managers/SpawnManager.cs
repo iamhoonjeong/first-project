@@ -12,7 +12,7 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Bait Settings")]
     [SerializeField] private Bait baitPrefab;
-    [Range(0f, 0.5f)][SerializeField] private float screenPaddingPercent = 0.15f;
+    [Range(0f, 0.5f)][SerializeField] private float screenPaddingPercent = 0.2f;
     [SerializeField] private float minimumDistance = 3f;
 
     private Transform firstBaitTransform;
@@ -22,7 +22,6 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private GameObject basicFishPrefab;
     [SerializeField] private Transform baitPosition;
     [SerializeField] private float spawnDelay = 1f;
-
 
     private void Awake()
     {
@@ -91,16 +90,16 @@ public class SpawnManager : MonoBehaviour
             SecondBaitXPosition = (firstBaitXPosition < screenCenter) ? rightPadding : leftPadding;
         }
 
-        StartCoroutine(BaitSpawnCoroutine(1f, firstBaitXPosition, originalYPosition, "Bait_First", (spawnedBait) => firstBaitTransform = spawnedBait.transform));
+        StartCoroutine(BaitSpawnCoroutine(0.6f, firstBaitXPosition, originalYPosition, "Bait_First", (spawnedBait) => firstBaitTransform = spawnedBait.transform));
 
-        StartCoroutine(BaitSpawnCoroutine(1.5f, SecondBaitXPosition, originalYPosition, "Bait_Second", (spawnedBait) =>
+        StartCoroutine(BaitSpawnCoroutine(1.2f, SecondBaitXPosition, originalYPosition, "Bait_Second", (spawnedBait) =>
         {
             secondBaitTransform = spawnedBait.transform;
             CheckAndInvokeEvent();
         }));
     }
 
-    private IEnumerator BaitSpawnCoroutine(float delay, float xPosition, float yPosition, string name = "", System.Action<Bait> onComplete = null)
+    private IEnumerator BaitSpawnCoroutine(float delay, float xPosition, float yPosition, string name = "", Action<Bait> onComplete = null)
     {
         yield return new WaitForSeconds(delay);
 

@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -63,7 +62,7 @@ public class Player : MonoBehaviour
     {
         if (isDashing) return;
 
-        ProcessMovement();
+        Move();
     }
 
     private void HandleInput()
@@ -84,7 +83,7 @@ public class Player : MonoBehaviour
             moveInput = Vector2.zero;
     }
 
-    private void ProcessMovement()
+    private void Move()
     {
         rigidbody.linearVelocity = moveInput * moveSpeed;
 
@@ -170,7 +169,7 @@ public class Player : MonoBehaviour
         RaycastHit2D[] hits = Physics2D.BoxCastAll(attackDirection, hitBoxSize, attackAngle, Vector2.zero, 0, targetLayer);
 
         foreach (var hit in hits)
-            hit.collider?.GetComponent<IDamageable>()?.TakeDamage();
+            hit.collider?.GetComponent<IDamageable>()?.TakeDamage(transform.position);
     }
 
     private void OnDrawGizmosSelected()

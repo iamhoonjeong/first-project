@@ -78,7 +78,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -684629493
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2082320099030522189, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
@@ -138,8 +138,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ef7a8999de9d4011bde141faeff0148, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish
-  bait: {fileID: 0}
-  moveSpeed: 3.5
   fishImages:
   - {fileID: -2082320099030522189, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   - {fileID: -5721778359232901312, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
@@ -147,6 +145,10 @@ MonoBehaviour:
   - {fileID: -1872686296136961105, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   - {fileID: 2435691006337194716, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   - {fileID: 5294414212193851406, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
+  bait: {fileID: 0}
+  moveSpeed: 3.5
+  knockbackPower: 10
+  knockbackDuration: 0.2
   hp: 2
 --- !u!70 &5210784909208090971
 CapsuleCollider2D:
