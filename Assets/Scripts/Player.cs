@@ -34,9 +34,26 @@ public class Player : MonoBehaviour
     [SerializeField] private float characterPaddingX = 0.5f;
     [SerializeField] private float characterPaddingY = 0.5f;
 
+    [Header("Particle System")]
+    [SerializeField] private ParticleSystem bubbleParticle;
+    [SerializeField] private float idleEmissionRateMinimum = 5f;
+    [SerializeField] private float idleEmissionRateMaximum = 8f;
+    [SerializeField] private float dashEmissionRateMinimum = 100f;
+    [SerializeField] private float dashEmissionRateMaximum = 200f;
+
+
+    public void SetBubbleEmission(float min, float max)
+    {
+        if (bubbleParticle == null) return;
+
+        ParticleSystem.EmissionModule emission = bubbleParticle.emission;
+        emission.rateOverTime = new ParticleSystem.MinMaxCurve(min, max);
+    }
+
     private void Awake()
     {
         if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
+        SetBubbleEmission(idleEmissionRateMinimum, idleEmissionRateMaximum);
     }
 
     private void Start()
@@ -51,10 +68,10 @@ public class Player : MonoBehaviour
 
         HandleInput();
 
-        if (gameManager.GamepadDashPressed())
+        if (gameManager.GamepadDashButtonPressed())
             Dash();
 
-        if (gameManager.GamepadAttackPressed())
+        if (gameManager.GamepadAttackButtonPressed())
             Attack();
     }
 
@@ -118,33 +135,49 @@ public class Player : MonoBehaviour
             transform.localScale = scale;
         }
 
+
         float targetAngle = Mathf.Atan2(lastMoveDirection.y, lastMoveDirection.x) * Mathf.Rad2Deg;
 
         if (isFlipped)
             targetAngle += 180f;
 
         transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+
+        if (bubbleParticle != null)
+        {
+            bubbleParticle.transform.rotation = Quaternion.identity;
+            Vector3 particleScale = bubbleParticle.transform.localScale;
+            particleScale.x = isFlipped ? -1f : 1f;
+            bubbleParticle.transform.localScale = particleScale;
+        }
     }
 
     public void Dash()
     {
         if (!canDash || isDashing) return;
+
+
         StartCoroutine(DashCoroutine());
+
     }
 
     private IEnumerator DashCoroutine()
     {
         canDash = false;
         isDashing = true;
+        SetBubbleEmission(dashEmissionRateMinimum, dashEmissionRateMaximum);
 
         rigidbody.linearVelocity = lastMoveDirection * dashSpeed;
 
         yield return dashDurationSeconds;
+
         rigidbody.linearVelocity = Vector2.zero;
         isDashing = false;
 
         yield return dashCooldownSeconds;
+
         canDash = true;
+        SetBubbleEmission(idleEmissionRateMinimum, idleEmissionRateMaximum);
     }
 
     [ContextMenu("Set dash values")]

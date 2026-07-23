@@ -5,9 +5,8 @@ public class Bait : MonoBehaviour
     [Header("Components")]
     private Rigidbody2D rigidbody;
     private LineRenderer line;
-    private Camera mainCamera;
 
-    [Header("Target Position")]
+    [Header("Position")]
     [SerializeField] private float targetPosition;
     [SerializeField] private float dropSpeed = 8f;
 
@@ -25,11 +24,10 @@ public class Bait : MonoBehaviour
     [SerializeField] private int lineSegmentCount = 30;
     private float currentCurveOffset = 0f;
 
-    [Header("Random X Position")]
-    [Range(0f, 0.4f)][SerializeField] private float screenPaddingPercent = 0.15f;
+    [Header("Line Position")]
+    [SerializeField] private Vector2 lineStartPosition;
+    [SerializeField] private Vector2 lineEndPosition;
 
-    private Vector2 lineStartPosition;
-    private Vector2 lineEndPosition;
     private float horizontalTimer;
     private float verticalTimer;
     private bool isFloating = false;
@@ -38,7 +36,6 @@ public class Bait : MonoBehaviour
     {
         rigidbody = GetComponent<Rigidbody2D>();
         line = GetComponent<LineRenderer>();
-        mainCamera = Camera.main;
 
         InitialValuesSettings();
         InitialLineSettings();
@@ -121,16 +118,20 @@ public class Bait : MonoBehaviour
         currentCurveOffset = Mathf.Lerp(currentCurveOffset, desiredOffset, Time.fixedDeltaTime * 5f);
     }
 
+    public void InitBaitPosition(float spawnXPosition, float spawnYPosition)
+    {
+        if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
+
+        transform.position = new Vector2(spawnXPosition, spawnYPosition);
+
+        lineStartPosition = transform.position;
+    }
+
     private void DrawLine()
     {
         if (line == null) return;
 
-        float lineStartPositionY = 2f;
-
-        if (mainCamera != null)
-            lineStartPositionY = mainCamera.ViewportToWorldPoint(new Vector3(0.5f, 1f, 0f)).y + 2f;
-
-        Vector2 lineStartPoint = new Vector2(lineStartPosition.x, lineStartPositionY);
+        Vector2 lineStartPoint = new Vector2(lineStartPosition.x, lineStartPosition.y);
         Vector2 lineEndPoint = rigidbody.position;
 
         Vector2 middlePoint = Vector2.Lerp(lineStartPoint, lineEndPoint, 0.5f);
@@ -154,8 +155,8 @@ public class Bait : MonoBehaviour
 
     private void InitialValuesSettings()
     {
-        targetPosition = Random.Range(-3f, 3.5f);
-        dropSpeed = Random.Range(9f, 17f);
+        targetPosition = Random.Range(-3.8f, 4.5f);
+        dropSpeed = Random.Range(10f, 20f);
         horizontalForce = Random.Range(0.5f, 1.5f);
         horizontalSpeed = Random.Range(0.8f, 2f);
         verticalForce = Random.Range(0.08f, 0.45f);
@@ -170,22 +171,8 @@ public class Bait : MonoBehaviour
         line.useWorldSpace = true;
     }
 
-    public void InitBaitPosition(float spawnXPosition, float spawnYPosition)
+    public void DestroyBait()
     {
-        if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
-
-        transform.position = new Vector2(spawnXPosition, spawnYPosition);
-        rigidbody.position = transform.position;
-
-        lineStartPosition = rigidbody.position;
-    }
-
-    private void SetRandomXPosition()
-    {
-        float leftPadding = mainCamera.ViewportToWorldPoint(new Vector3(screenPaddingPercent, 0f, 0f)).x;
-        float rightPadding = mainCamera.ViewportToWorldPoint(new Vector3(1f - screenPaddingPercent, 0f, 0f)).x;
-        float randomXPosition = Random.Range(leftPadding, rightPadding);
-
-        rigidbody.position = new Vector2(randomXPosition, transform.position.y);
+        Destroy(gameObject);
     }
 }

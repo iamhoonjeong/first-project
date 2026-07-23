@@ -29,9 +29,9 @@ Transform:
   m_GameObject: {fileID: 3634665570519598823}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 11.88, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -108,7 +108,7 @@ LineRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2023143261
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Positions:
@@ -218,7 +218,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 2023143261
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5294414212193851406, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
@@ -245,7 +245,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bait
   targetPosition: 0
-  dropSpeed: 8
+  dropSpeed: 35.4
   horizontalForce: 0
   horizontalSpeed: 0
   verticalForce: 0
@@ -255,3 +255,5 @@ MonoBehaviour:
   curveStrength: 0
   lineSegmentCount: 30
   screenPaddingPercent: 0.15
+  lineStartPosition: {x: 0, y: 0}
+  lineEndPosition: {x: 0, y: 0}

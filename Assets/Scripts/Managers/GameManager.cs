@@ -7,6 +7,9 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
 
+    [Header("Components")]
+    public Camera mainCamera { get; private set; }
+
     [Header("Controllers")]
     public VariableJoystick joystick { get; private set; }
     public Gamepad gamepad { get; private set; }
@@ -14,12 +17,20 @@ public class GameManager : MonoBehaviour
     [Header("Screen")]
     public Vector2 minScreenBounds { get; private set; }
     public Vector2 maxScreenBounds { get; private set; }
+    public float screenHeight { get; private set; }
+    public float screenWidth { get; private set; }
+    public float screenCenter { get; private set; }
 
     private void Awake()
     {
         if (instance == null)
         {
             instance = this;
+            mainCamera = Camera.main;
+            screenCenter = mainCamera.ViewportToWorldPoint(new Vector3(0.5f, 0, 0)).x;
+            screenHeight = mainCamera.orthographicSize * 2f;
+            screenWidth = screenHeight * mainCamera.aspect;
+
             CalculateScreenBounds();
             DontDestroyOnLoad(gameObject);
         }
@@ -32,8 +43,10 @@ public class GameManager : MonoBehaviour
         if (instance != this) return;
 
         SetFrameRate();
-        SceneManager.sceneLoaded += OnSceneLoaded;
+
         InputSystem.onDeviceChange += OnDeviceChange;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+
         gamepad = Gamepad.current;
     }
 
@@ -76,7 +89,10 @@ public class GameManager : MonoBehaviour
         maxScreenBounds = mainCamera.ViewportToWorldPoint(new Vector3(1, 1, transform.position.z));
     }
 
-    private void GetJoystickInfo() => joystick = FindAnyObjectByType<VariableJoystick>();
+    private void GetJoystickInfo()
+    {
+        joystick = FindAnyObjectByType<VariableJoystick>();
+    }
 
     public Vector2 GetControllerValue()
     {
@@ -86,18 +102,18 @@ public class GameManager : MonoBehaviour
         return gamepadInput.sqrMagnitude > joystickInput.sqrMagnitude ? gamepadInput : joystickInput;
     }
 
-    public bool GamepadDashPressed()
-    {
-        if (gamepad == null) return false;
-
-        return gamepad.buttonSouth.wasPressedThisFrame;
-    }
-
-    public bool GamepadAttackPressed()
+    public bool GamepadAttackButtonPressed()
     {
         if (gamepad == null) return false;
 
         return gamepad.buttonWest.wasPressedThisFrame;
+    }
+
+    public bool GamepadDashButtonPressed()
+    {
+        if (gamepad == null) return false;
+
+        return gamepad.buttonSouth.wasPressedThisFrame;
     }
 
     public void TriggerVibration(float lowFrequency, float highFrequency, float duration)

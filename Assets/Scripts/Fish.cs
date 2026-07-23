@@ -1,5 +1,5 @@
 using System.Collections;
-using System.Runtime.CompilerServices;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Fish : MonoBehaviour, IDamageable
@@ -10,16 +10,11 @@ public class Fish : MonoBehaviour, IDamageable
     
     2. 동작 (어그로)
         2-1. 어그로 시작 시 아이콘 등장 시킨 후 물체로 돌진
-        2-2. 물체에 근접하면 먹을지 말지 고민하는 듯한 움직임
-        2-3. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
-
-    3. 레벨
-        3-1. 물고기별 체력 포인트가 미리 있어 플레이어의 공격 횟수만큼 버틸 수 있음
-        3-2. 체력이 0이되면 화면 밖으로 방출(때린 방향의 반대 방향으로)
+        2-2. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
     */
 
     [Header("Manager")]
-    private SpawnManager spawnManager;
+    private BaitSpawner baitSpawner;
 
     [Header("Animator")]
     private SpriteRenderer sprite;
@@ -48,7 +43,6 @@ public class Fish : MonoBehaviour, IDamageable
         fishPosition = transform;
         sprite = GetComponentInChildren<SpriteRenderer>();
         sprite.sprite = fishImages[Random.Range(0, fishImages.Length)];
-
         startPosition = (Vector2)transform.position; // Temporary line
     }
 
@@ -58,8 +52,6 @@ public class Fish : MonoBehaviour, IDamageable
 
         if (allBaits.Length > 0)
             bait = allBaits[Random.Range(0, allBaits.Length)].transform;
-
-        spawnManager = SpawnManager.instance;
     }
 
     private void Update()
@@ -74,16 +66,18 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void OnEnable()
     {
-        SpawnManager.OnBaitsSpawned += AssignRandomBait;
+        BaitSpawner.OnBaitsSpawned += AssignRandomBait;
     }
 
     private void OnDisable()
     {
-        SpawnManager.OnBaitsSpawned -= AssignRandomBait;
+        BaitSpawner.OnBaitsSpawned -= AssignRandomBait;
     }
-    private void AssignRandomBait(Transform baitA, Transform baitB)
+
+    private void AssignRandomBait(List<Transform> baitTransforms)
     {
-        bait = (Random.value < 0.5f) ? baitA : baitB;
+        int baitsCount = baitTransforms.Count;
+        bait = baitTransforms[Random.Range(0, baitsCount)];
     }
 
     private void Move()
@@ -137,7 +131,6 @@ public class Fish : MonoBehaviour, IDamageable
         if (hp >= 1)
         {
             StartCoroutine(KnockbackCoroutine(knockbackDirection));
-            return;
         }
         else if (hp <= 0)
         {
@@ -146,21 +139,17 @@ public class Fish : MonoBehaviour, IDamageable
             knockbackDuration = 2f;
 
             StartCoroutine(KnockbackCoroutine(knockbackDirection));
-
-            return;
         }
     }
 
     private void Die()
     {
-        if (spawnManager != null) spawnManager.OnFishDied(startPosition);
-
         Destroy(gameObject);
     }
 
     private IEnumerator KnockbackCoroutine(Vector2 direction)
     {
-        float timer = 0f;
+        float timer = 0;
 
         isKnockback = true;
 
@@ -176,12 +165,18 @@ public class Fish : MonoBehaviour, IDamageable
         }
 
         if (isDead)
-        {
             Die();
-        }
         else
         {
-            yield return new WaitForSeconds(0.3f);
+            float randomWaitSeconds = Random.Range(0.1f, 0.8f);
+            timer = 0;
+
+            while (timer < randomWaitSeconds)
+            {
+                timer += Time.deltaTime;
+                yield return null;
+            }
+
             isKnockback = false;
         }
     }
