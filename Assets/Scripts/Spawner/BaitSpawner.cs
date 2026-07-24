@@ -9,15 +9,14 @@ public class BaitSpawner : MonoBehaviour
 {
     public static event Action<List<Transform>> OnBaitsSpawned;
 
-    [SerializeField] private Bait baitPrefab;
+    [SerializeField] private GameObject baitPrefab;
     [SerializeField] Transform baitParentObject;
 
-    private List<Bait> baits = new List<Bait>();
-    private List<Transform> baitTransforms = new List<Transform>();
+    [SerializeField] private List<Bait> baits = new List<Bait>();
+    [SerializeField] private List<Transform> baitTransforms = new List<Transform>();
 
     private float baitPaddingChecker = 3f;
 
-    [ContextMenu("Spawn Bait(s) based on baitQuantity")]
     public void SpawnBait()
     {
         if (baitPrefab == null) return;
@@ -105,7 +104,8 @@ public class BaitSpawner : MonoBehaviour
     {
         yield return new WaitForSeconds(delay);
 
-        Bait bait = Instantiate(baitPrefab, baitParentObject);
+        GameObject baitObject = Instantiate(baitPrefab, baitParentObject);
+        Bait bait = baitObject.GetComponent<Bait>();
         bait.InitBaitPosition(xPosition, yPosition);
         bait.name = name;
 
@@ -119,7 +119,6 @@ public class BaitSpawner : MonoBehaviour
             OnBaitsSpawned?.Invoke(baitTransforms);
     }
 
-    [ContextMenu("Destroy All Baits")]
     public void DestroyAllBaits()
     {
         foreach (Bait bait in baits.ToList())

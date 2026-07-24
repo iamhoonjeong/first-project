@@ -16,7 +16,7 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Spawner")]
     [SerializeField] private Transform fishSpawnerParent;
-    [SerializeField] private FishSpawner fishSpawner;
+    [SerializeField] private GameObject fishSpawnerPrefab;
     [SerializeField] public BaitSpawner baitSpawner;
 
     private void Awake()
@@ -33,22 +33,43 @@ public class SpawnManager : MonoBehaviour
     private void Start()
     {
         SpawnTwoFishSpawners();
-        baitSpawner.SpawnBait();
+        // baitSpawner.SpawnBait();
     }
 
     private void SpawnTwoFishSpawners()
     {
         Vector3 cameraPosition = GameManager.instance.mainCamera.transform.position;
-        float[] directions = { -1f, 1f };
+        int[] directions = { -1, 1 };
         float spawnerWidth = GameManager.instance.screenWidth / 3f;
         float screenHalfWidth = GameManager.instance.screenWidth / 2f;
 
-        foreach (float direction in directions)
+        foreach (int direction in directions)
         {
             float targetXPosition = cameraPosition.x + (direction * (screenHalfWidth + spawnerWidth));
             Vector3 spawnPosition = new Vector3(targetXPosition, cameraPosition.y, transform.position.z);
 
-            Instantiate(fishSpawner, spawnPosition, Quaternion.identity, fishSpawnerParent);
+            Instantiate(fishSpawnerPrefab, spawnPosition, Quaternion.identity, fishSpawnerParent);
         }
+    }
+
+    [ContextMenu("Spawn Bait(s) based on baitQuantity")]
+    public void SpawnBait()
+    {
+        baitSpawner.SpawnBait();
+    }
+
+    [ContextMenu("Destroy All Baits")]
+    public void DestroyAllBaits()
+    {
+        baitSpawner.DestroyAllBaits();
+    }
+
+    [ContextMenu("Destroy All Fishes")]
+    public void DestroyAllFishes()
+    {
+        Fish[] fishes = FindObjectsByType<Fish>();
+
+        foreach (Fish fish in fishes)
+            Destroy(fish.gameObject);
     }
 }

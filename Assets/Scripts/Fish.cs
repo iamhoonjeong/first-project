@@ -5,20 +5,16 @@ using UnityEngine;
 public class Fish : MonoBehaviour, IDamageable
 {
     /*
-    1. 동작 (IDLE)
-        1-1. 화면 밖에서 생성되어 화면 안쪽으로 유영 (반대쪽 벽 밖으로 나간 후 돌아와야 하는지는 구현 후 결정)
-    
     2. 동작 (어그로)
         2-1. 어그로 시작 시 아이콘 등장 시킨 후 물체로 돌진
         2-2. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
     */
-
-    [Header("Manager")]
-    private BaitSpawner baitSpawner;
-
     [Header("Animator")]
     private SpriteRenderer sprite;
     [SerializeField] private Sprite[] fishImages;
+
+    [Header("Idle")]
+    private int idleDirection;
 
     [Header("Movement")]
     private Transform fishPosition;
@@ -36,18 +32,18 @@ public class Fish : MonoBehaviour, IDamageable
     private bool isKnockback = false;
 
     [SerializeField] private int hp = 2;
-    private Vector2 startPosition; // Temporary line
 
     private void Awake()
     {
         fishPosition = transform;
         sprite = GetComponentInChildren<SpriteRenderer>();
         sprite.sprite = fishImages[Random.Range(0, fishImages.Length)];
-        startPosition = (Vector2)transform.position; // Temporary line
     }
 
     private void Start()
     {
+        idleDirection = transform.position.x < GameManager.instance.screenCenter ? 1 : -1;
+
         Bait[] allBaits = FindObjectsByType<Bait>(FindObjectsInactive.Exclude);
 
         if (allBaits.Length > 0)
@@ -56,12 +52,16 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void Update()
     {
-        if (bait == null) return;
+        if (bait == null)
+        {
+            Idle();
+            return;
+        }
 
         if (isDead) return;
         if (isKnockback) return;
 
-        Move();
+        MovingTowardsBait();
     }
 
     private void OnEnable()
@@ -80,7 +80,14 @@ public class Fish : MonoBehaviour, IDamageable
         bait = baitTransforms[Random.Range(0, baitsCount)];
     }
 
-    private void Move()
+    private void Idle()
+    {
+        transform.position = new Vector3(transform.position.x + idleDirection * moveSpeed * Time.deltaTime, transform.position.y, transform.position.z);
+        transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0);
+        transform.localScale = new Vector3(idleDirection, transform.localScale.y, transform.localScale.z);
+    }
+
+    private void MovingTowardsBait()
     {
         Vector2 currentFishPosition = fishPosition.position;
         Vector2 baitPosition = bait.position;
@@ -159,7 +166,10 @@ public class Fish : MonoBehaviour, IDamageable
 
             transform.Translate(direction * knockbackPower * Time.deltaTime, Space.World);
 
-            Rotate(bait.position - fishPosition.position);
+            if (bait != null)
+                Rotate(bait.position - fishPosition.position);
+            else
+                Rotate(direction);
 
             yield return null;
         }

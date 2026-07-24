@@ -5,10 +5,11 @@ public class FishSpawner : MonoBehaviour
 {
     [SerializeField] Transform fishParent;
 
+    [Header("Spawner Settings")]
     private float fishSpawnerWidth;
     private float fishSpawnerHeight;
 
-    [Header("Spawn Settings")]
+    [Header("Fish Settings")]
     [SerializeField] private GameObject fishPrefab;
 
     private void Start()

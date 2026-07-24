@@ -5492,9 +5492,9 @@ MonoBehaviour:
   baitPaddingPercent: 0.2
   baitSpawnDelay: 0.5
   isFishSpawning: 1
-  fishSpawnInterval: 0.3
+  fishSpawnInterval: 0.5
   fishSpawnerParent: {fileID: 646689450}
-  fishSpawner: {fileID: 7306522888502605133, guid: 22d42f1bec3594d968ffccae352a511a, type: 3}
+  fishSpawnerPrefab: {fileID: 1784317738765750109, guid: 22d42f1bec3594d968ffccae352a511a, type: 3}
   baitSpawner: {fileID: 1923331947}
 --- !u!4 &1105788611
 Transform:
@@ -6386,8 +6386,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edac74d402efc4009b20712e35455aae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BaitSpawner
-  baitPrefab: {fileID: 31036528248645795, guid: 1fb44f9515c064a7d935a89c9158c664, type: 3}
+  baitPrefab: {fileID: 3634665570519598823, guid: 1fb44f9515c064a7d935a89c9158c664, type: 3}
   baitParentObject: {fileID: 1199214707}
+  baits: []
+  baitTransforms: []
 --- !u!4 &1923331948
 Transform:
   m_ObjectHideFlags: 0
