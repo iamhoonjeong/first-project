@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
@@ -20,6 +21,9 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private BaitSpawner baitSpawner;
     [SerializeField] private Transform deadzoneParent;
     [SerializeField] private GameObject deadzonePrefab;
+
+    [SerializeField] private TextMeshProUGUI fishAmountText; // temp
+    public int fishAmount = 0; // temp
 
     private void Awake()
     {
@@ -91,5 +95,14 @@ public class SpawnManager : MonoBehaviour
 
         foreach (Fish fish in fishes)
             Destroy(fish.gameObject);
+
+        fishAmount = 0; // temp
+        UpdateFishAmountText(fishAmount); // temp
+
+    }
+
+    public void UpdateFishAmountText(int fishAmount) // temp
+    {
+        fishAmountText.text = $"Fishes: {fishAmount}";
     }
 }

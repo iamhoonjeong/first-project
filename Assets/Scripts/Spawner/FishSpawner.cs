@@ -44,6 +44,8 @@ public class FishSpawner : MonoBehaviour
         Vector3 spawnPosition = new Vector3(randomX, randomY, 0f);
 
         Instantiate(fishPrefab, spawnPosition, Quaternion.identity, fishParent);
+
+        SpawnManager.instance.UpdateFishAmountText(++SpawnManager.instance.fishAmount); // temp
     }
 
     private IEnumerator SpawnFishRoutine()
