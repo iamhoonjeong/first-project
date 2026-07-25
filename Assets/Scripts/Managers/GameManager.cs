@@ -32,7 +32,7 @@ public class GameManager : MonoBehaviour
             screenWidth = screenHeight * mainCamera.aspect;
 
             CalculateScreenBounds();
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad(gameObject);
         }
         else
             Destroy(gameObject);

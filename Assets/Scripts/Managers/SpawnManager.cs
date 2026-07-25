@@ -17,14 +17,16 @@ public class SpawnManager : MonoBehaviour
     [Header("Spawner")]
     [SerializeField] private Transform fishSpawnerParent;
     [SerializeField] private GameObject fishSpawnerPrefab;
-    [SerializeField] public BaitSpawner baitSpawner;
+    [SerializeField] private BaitSpawner baitSpawner;
+    [SerializeField] private Transform deadzoneParent;
+    [SerializeField] private GameObject deadzonePrefab;
 
     private void Awake()
     {
         if (instance == null)
         {
             instance = this;
-            DontDestroyOnLoad(gameObject);
+            // DontDestroyOnLoad(gameObject);
         }
         else
             Destroy(gameObject);
@@ -32,8 +34,10 @@ public class SpawnManager : MonoBehaviour
 
     private void Start()
     {
+        Invoke(nameof(baitSpawner.SpawnBait), 3f);
+
         SpawnTwoFishSpawners();
-        // baitSpawner.SpawnBait();
+        SpawnTwoDeadzones();
     }
 
     private void SpawnTwoFishSpawners()
@@ -49,6 +53,22 @@ public class SpawnManager : MonoBehaviour
             Vector3 spawnPosition = new Vector3(targetXPosition, cameraPosition.y, transform.position.z);
 
             Instantiate(fishSpawnerPrefab, spawnPosition, Quaternion.identity, fishSpawnerParent);
+        }
+    }
+
+    private void SpawnTwoDeadzones()
+    {
+        Vector3 cameraPosition = GameManager.instance.mainCamera.transform.position;
+        int[] directions = { -1, 1 };
+        float spawnerWidth = GameManager.instance.screenWidth / 3f;
+        float screenWidth = GameManager.instance.screenWidth;
+
+        foreach (int direction in directions)
+        {
+            float targetXPosition = cameraPosition.x + (direction * (screenWidth + spawnerWidth));
+            Vector3 spawnPosition = new Vector3(targetXPosition, cameraPosition.y, transform.position.z);
+
+            Instantiate(deadzonePrefab, spawnPosition, Quaternion.identity, deadzoneParent);
         }
     }
 

@@ -146,6 +146,8 @@ MonoBehaviour:
   - {fileID: -1872686296136961105, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   - {fileID: 2435691006337194716, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
   - {fileID: 5294414212193851406, guid: bf94777c9b2164e139670bec1aba4091, type: 3}
+  idleSwaySpeed: 2
+  idleSwayBounce: 0.5
   bait: {fileID: 0}
   moveSpeed: 3.5
   hesitateSpeed: 3

@@ -5,9 +5,8 @@ using UnityEngine;
 public class Fish : MonoBehaviour, IDamageable
 {
     /*
-    2. 동작 (어그로)
-        2-1. 어그로 시작 시 아이콘 등장 시킨 후 물체로 돌진
-        2-2. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
+    1. 동작
+        1-1. 물체와 상호작용이 오래되면 붙잡혀 수면 위로 이동
     */
     [Header("Animator")]
     private SpriteRenderer sprite;
@@ -15,6 +14,9 @@ public class Fish : MonoBehaviour, IDamageable
 
     [Header("Idle")]
     private int idleDirection;
+    [SerializeField] private float idleSwaySpeed = 2f;
+    [SerializeField] private float idleSwayBounce = 0.5f;
+    private float idleSwayOffset;
 
     [Header("Movement")]
     private Transform fishPosition;
@@ -38,6 +40,8 @@ public class Fish : MonoBehaviour, IDamageable
         fishPosition = transform;
         sprite = GetComponentInChildren<SpriteRenderer>();
         sprite.sprite = fishImages[Random.Range(0, fishImages.Length)];
+
+        idleSwayOffset = Random.Range(0f, 100f);
     }
 
     private void Start()
@@ -82,7 +86,10 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void Idle()
     {
-        transform.position = new Vector3(transform.position.x + idleDirection * moveSpeed * Time.deltaTime, transform.position.y, transform.position.z);
+        float positionX = transform.position.x + idleDirection * moveSpeed * Time.deltaTime;
+        float positionY = transform.position.y + Mathf.Sin((Time.time + idleSwayOffset) * idleSwaySpeed) * idleSwayBounce * Time.deltaTime;
+
+        transform.position = new Vector3(positionX, positionY, transform.position.z);
         transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0);
         transform.localScale = new Vector3(idleDirection, transform.localScale.y, transform.localScale.z);
     }

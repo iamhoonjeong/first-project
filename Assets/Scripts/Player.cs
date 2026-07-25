@@ -1,10 +1,14 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
     [Header("Manager")]
     private GameManager gameManager;
+
+    [Header("Camera")]
+    private CinemachineImpulseSource impulseSource;
 
     [Header("Movement")]
     private Rigidbody2D rigidbody;
@@ -41,18 +45,11 @@ public class Player : MonoBehaviour
     [SerializeField] private float dashEmissionRateMinimum = 100f;
     [SerializeField] private float dashEmissionRateMaximum = 200f;
 
-
-    public void SetBubbleEmission(float min, float max)
-    {
-        if (bubbleParticle == null) return;
-
-        ParticleSystem.EmissionModule emission = bubbleParticle.emission;
-        emission.rateOverTime = new ParticleSystem.MinMaxCurve(min, max);
-    }
-
     private void Awake()
     {
         if (rigidbody == null) rigidbody = GetComponent<Rigidbody2D>();
+        if (impulseSource == null) impulseSource = GetComponent<CinemachineImpulseSource>();
+
         SetBubbleEmission(idleEmissionRateMinimum, idleEmissionRateMaximum);
     }
 
@@ -203,6 +200,16 @@ public class Player : MonoBehaviour
 
         foreach (var hit in hits)
             hit.collider?.GetComponent<IDamageable>()?.TakeDamage(transform.position);
+
+        impulseSource.GenerateImpulse(); // temp
+    }
+
+    public void SetBubbleEmission(float min, float max)
+    {
+        if (bubbleParticle == null) return;
+
+        ParticleSystem.EmissionModule emission = bubbleParticle.emission;
+        emission.rateOverTime = new ParticleSystem.MinMaxCurve(min, max);
     }
 
     private void OnDrawGizmosSelected()
