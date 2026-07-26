@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -13,7 +14,10 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Fish Settings")]
     [SerializeField] public bool isFishSpawning = true;
-    [SerializeField] public float fishSpawnInterval = 1f;
+    [SerializeField] public float fishSpawnInterval;
+    public bool isBaitSpawning;
+    public float baitSpawnedFinishTime = 0;
+    [SerializeField] public float baitSpawnedFinishDelay;
 
     [Header("Spawner")]
     [SerializeField] private Transform fishSpawnerParent;
@@ -22,8 +26,9 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] private Transform deadzoneParent;
     [SerializeField] private GameObject deadzonePrefab;
 
-    [SerializeField] private TextMeshProUGUI fishAmountText; // temp
-    public int fishAmount = 0; // temp
+    [Header("UI Infomation")]
+    [SerializeField] private TextMeshProUGUI fishAmountText;
+    public int fishAmount = 0;
 
     private void Awake()
     {
@@ -38,7 +43,9 @@ public class SpawnManager : MonoBehaviour
 
     private void Start()
     {
-        Invoke(nameof(baitSpawner.SpawnBait), 3f);
+        Invoke(nameof(SpawnBait), 3f);
+        Invoke(nameof(DestroyAllBaits), 6f);
+        Invoke(nameof(SpawnBait), 9f);
 
         SpawnTwoFishSpawners();
         SpawnTwoDeadzones();
@@ -80,6 +87,19 @@ public class SpawnManager : MonoBehaviour
     public void SpawnBait()
     {
         baitSpawner.SpawnBait();
+        StartCoroutine(SetBaitSpawnedTimeForFish(true, 0));
+        StartCoroutine(SetBaitSpawnedTimeForFish(false, baitSpawnedFinishDelay));
+
+    }
+
+    private IEnumerator SetBaitSpawnedTimeForFish(bool boolean, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (boolean)
+            baitSpawnedFinishTime = Time.time + baitSpawnedFinishDelay;
+
+        isBaitSpawning = boolean;
     }
 
     [ContextMenu("Destroy All Baits")]
@@ -96,12 +116,12 @@ public class SpawnManager : MonoBehaviour
         foreach (Fish fish in fishes)
             Destroy(fish.gameObject);
 
-        fishAmount = 0; // temp
-        UpdateFishAmountText(fishAmount); // temp
+        fishAmount = 0;
+        UpdateFishAmountText(fishAmount);
 
     }
 
-    public void UpdateFishAmountText(int fishAmount) // temp
+    public void UpdateFishAmountText(int fishAmount)
     {
         fishAmountText.text = $"Fishes: {fishAmount}";
     }

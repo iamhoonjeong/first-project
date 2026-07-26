@@ -5553,9 +5553,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RespawnManager
   baitQuantity: 3
   baitPaddingPercent: 0.2
-  baitSpawnDelay: 0.5
+  baitSpawnDelay: 0
   isFishSpawning: 1
   fishSpawnInterval: 0.5
+  isBaitSpawning: 0
+  baitSpawnedFinishTime: 0
+  baitSpawnedFinishDelay: 3
   fishSpawnerParent: {fileID: 646689450}
   fishSpawnerPrefab: {fileID: 1784317738765750109, guid: 22d42f1bec3594d968ffccae352a511a, type: 3}
   baitSpawner: {fileID: 1923331947}
@@ -5856,7 +5859,7 @@ Transform:
   m_GameObject: {fileID: 1199214706}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 415.56198, y: 773.6881, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6397,7 +6400,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.65, y: 0.65, z: 0.65}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1948839538}
@@ -6522,7 +6525,7 @@ Transform:
   m_GameObject: {fileID: 1834209479}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.85655, y: -1.45052, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6835,7 +6838,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: 0}
+  m_AnchoredPosition: {x: 0.000061035156, y: 0}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2073785540

@@ -37,7 +37,7 @@ public class BaitSpawner : MonoBehaviour
         for (int i = 0; i < SpawnManager.instance.baitQuantity; i++)
         {
             if (i == 0)
-                StartCoroutine(SpawnBaitCoroutine(0.6f, baitXPositionFirst, baitLineStartPosition, $"Bait_{i + 1}", (spawnedBait) =>
+                StartCoroutine(SpawnBaitCoroutine(SpawnManager.instance.baitSpawnDelay, baitXPositionFirst, baitLineStartPosition, $"Bait_{i + 1}", (spawnedBait) =>
                 {
                     baitTransforms.Add(spawnedBait.transform);
                     OnSpawnBaitCompleted();
