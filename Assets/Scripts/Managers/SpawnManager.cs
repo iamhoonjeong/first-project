@@ -7,6 +7,9 @@ public class SpawnManager : MonoBehaviour
 {
     public static SpawnManager instance { get; private set; }
 
+    public static Action OnBaitSpawnStarted;
+    public static Action OnBaitSpawnFinished;
+
     [Header("Bait Settings")]
     [SerializeField] public int baitQuantity = 2;
     [Range(0f, 0.5f)][SerializeField] public float baitPaddingPercent = 0.2f;
@@ -16,7 +19,6 @@ public class SpawnManager : MonoBehaviour
     [SerializeField] public bool isFishSpawning = true;
     [SerializeField] public float fishSpawnInterval;
     public bool isBaitSpawning;
-    public float baitSpawnedFinishTime = 0;
     [SerializeField] public float baitSpawnedFinishDelay;
 
     [Header("Spawner")]
@@ -43,10 +45,6 @@ public class SpawnManager : MonoBehaviour
 
     private void Start()
     {
-        Invoke(nameof(SpawnBait), 3f);
-        Invoke(nameof(DestroyAllBaits), 6f);
-        Invoke(nameof(SpawnBait), 9f);
-
         SpawnTwoFishSpawners();
         SpawnTwoDeadzones();
     }
@@ -87,19 +85,18 @@ public class SpawnManager : MonoBehaviour
     public void SpawnBait()
     {
         baitSpawner.SpawnBait();
-        StartCoroutine(SetBaitSpawnedTimeForFish(true, 0));
-        StartCoroutine(SetBaitSpawnedTimeForFish(false, baitSpawnedFinishDelay));
-
+        StartCoroutine(SpawnBaitCoroutine());
     }
 
-    private IEnumerator SetBaitSpawnedTimeForFish(bool boolean, float delay)
+    private IEnumerator SpawnBaitCoroutine()
     {
-        yield return new WaitForSeconds(delay);
+        isBaitSpawning = true;
+        OnBaitSpawnStarted.Invoke();
 
-        if (boolean)
-            baitSpawnedFinishTime = Time.time + baitSpawnedFinishDelay;
+        yield return new WaitForSeconds(baitSpawnDelay + baitSpawnedFinishDelay);
 
-        isBaitSpawning = boolean;
+        isBaitSpawning = false;
+        OnBaitSpawnFinished.Invoke();
     }
 
     [ContextMenu("Destroy All Baits")]

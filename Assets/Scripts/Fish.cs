@@ -30,11 +30,14 @@ public class Fish : MonoBehaviour, IDamageable
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float hesitateSpeed = 3f;
     [SerializeField] private float hesitateDistance = 0.2f;
+    [SerializeField] private float turnSpeed = 5f;
     private Transform fishPosition;
     private bool isMovingTowardsToBait;
     private bool isFlipped;
     private bool isDead;
     private float hesitateTimer = 0;
+    private Vector2 currentMoveDirection;
+
 
     [Header("Knockback")]
     [SerializeField] private float knockbackPower = 10f;
@@ -42,7 +45,6 @@ public class Fish : MonoBehaviour, IDamageable
     private bool isKnockback = false;
 
     [SerializeField] private int hp = 2;
-    private bool isMovingTowardsToBaitTrigger = false;
 
     private void Awake()
     {
@@ -57,13 +59,23 @@ public class Fish : MonoBehaviour, IDamageable
     private void Start()
     {
         spawnManager = SpawnManager.instance;
+        currentMoveDirection = new Vector2(idleDirection, 0);
         idleDirection = transform.position.x < GameManager.instance.screenCenter ? 1 : -1;
         Bait[] allBaits = FindObjectsByType<Bait>(FindObjectsInactive.Exclude);
 
         if (allBaits.Length > 0)
             bait = allBaits[Random.Range(0, allBaits.Length)].transform;
 
-        DetermineSetNoticeIconAndMovingTowardsToBait();
+        if (spawnManager.isBaitSpawning)
+        {
+            noticeIcon.SetActive(true);
+            isMovingTowardsToBait = false;
+        }
+        else
+        {
+            noticeIcon.SetActive(false);
+            isMovingTowardsToBait = true;
+        }
     }
 
     private void Update()
@@ -71,17 +83,11 @@ public class Fish : MonoBehaviour, IDamageable
         if (isDead) return;
         if (isKnockback) return;
 
+
+
         if (bait == null || !isMovingTowardsToBait)
         {
             Idle();
-
-            if (bait != null && !isMovingTowardsToBaitTrigger && spawnManager.isBaitSpawning)
-            {
-                isMovingTowardsToBaitTrigger = true;
-                noticeIcon.SetActive(true);
-
-                Invoke(nameof(SetMovingTowardsToBait), spawnManager.baitSpawnedFinishTime - Time.time);
-            }
 
             return;
         }
@@ -93,51 +99,71 @@ public class Fish : MonoBehaviour, IDamageable
 
     private void OnEnable()
     {
+        SpawnManager.OnBaitSpawnStarted += WhenBaitSpawnStarted;
+        SpawnManager.OnBaitSpawnFinished += WhenBaitSpawnFinished;
         BaitSpawner.OnBaitsSpawned += WhenBaitSpawnCompleted;
     }
 
     private void OnDisable()
     {
+        SpawnManager.OnBaitSpawnStarted -= WhenBaitSpawnStarted;
+        SpawnManager.OnBaitSpawnFinished -= WhenBaitSpawnFinished;
         BaitSpawner.OnBaitsSpawned -= WhenBaitSpawnCompleted;
+    }
+
+    private void WhenBaitSpawnStarted()
+    {
+        noticeIcon.SetActive(true);
+        isMovingTowardsToBait = false;
+    }
+
+    private void WhenBaitSpawnFinished()
+    {
+        noticeIcon.SetActive(false);
+        isMovingTowardsToBait = true;
     }
 
     private void WhenBaitSpawnCompleted(List<Transform> baitTransforms)
     {
-        isMovingTowardsToBait = false;
-        isMovingTowardsToBaitTrigger = false;
-
         int baitsCount = baitTransforms.Count;
-        bait = baitTransforms[Random.Range(0, baitsCount)];
+        if (baitsCount > 0)
+            bait = baitTransforms[Random.Range(0, baitsCount)];
     }
 
     private void Idle()
     {
-        float positionX = transform.position.x + idleDirection * moveSpeed * Time.deltaTime;
+        Vector2 targetIdleDirection = new Vector2(idleDirection, 0);
+        currentMoveDirection = Vector2.Lerp(currentMoveDirection, targetIdleDirection, turnSpeed * Time.deltaTime);
+
+        if (currentMoveDirection != Vector2.zero)
+            Rotate(currentMoveDirection);
+
         float positionY = transform.position.y + Mathf.Sin((Time.time + idleSwayOffset) * idleSwaySpeed) * idleSwayBounce * Time.deltaTime;
+        float positionX = transform.position.x + currentMoveDirection.x * moveSpeed * Time.deltaTime;
 
         transform.position = new Vector3(positionX, positionY, transform.position.z);
-        transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 0);
-        transform.localScale = new Vector3(idleDirection, transform.localScale.y, transform.localScale.z);
     }
 
     private void MovingTowardsToBait()
     {
         Vector2 currentFishPosition = fishPosition.position;
         Vector2 baitPosition = bait.position;
-        Vector2 direction = baitPosition - currentFishPosition;
+        Vector2 targetDirection = (baitPosition - currentFishPosition).normalized;
 
         float distance = Vector2.Distance(baitPosition, currentFishPosition);
 
-        if (direction != Vector2.zero)
-            Rotate(direction);
-
         if (distance < 0.8f)
         {
-            HesitateMovement(baitPosition, direction);
+            HesitateMovement(baitPosition, targetDirection);
         }
         else
         {
-            fishPosition.position = Vector2.MoveTowards(currentFishPosition, baitPosition, moveSpeed * Time.deltaTime);
+            currentMoveDirection = Vector2.Lerp(currentMoveDirection, targetDirection, turnSpeed * Time.deltaTime);
+
+            if (currentMoveDirection != Vector2.zero)
+                Rotate(currentMoveDirection);
+
+            fishPosition.position += (Vector3)currentMoveDirection * moveSpeed * Time.deltaTime;
             hesitateTimer = 0;
         }
     }
@@ -163,19 +189,6 @@ public class Fish : MonoBehaviour, IDamageable
 
         transform.localScale = scale;
         transform.rotation = Quaternion.Euler(0, 0, targetAngle);
-    }
-
-    private void DetermineSetNoticeIconAndMovingTowardsToBait()
-    {
-        if (spawnManager.isBaitSpawning)
-        {
-            noticeIcon.SetActive(true);
-            Invoke(nameof(SetMovingTowardsToBait), spawnManager.baitSpawnedFinishTime - Time.time);
-        }
-        else if (Time.time >= spawnManager.baitSpawnedFinishTime && spawnManager.baitSpawnedFinishTime != 0)
-        {
-            isMovingTowardsToBait = true;
-        }
     }
 
     public void TakeDamage(Vector3 playerPosition)

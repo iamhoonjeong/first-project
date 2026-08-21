@@ -246,6 +246,7 @@ MonoBehaviour:
   moveSpeed: 3.5
   hesitateSpeed: 3
   hesitateDistance: 0.2
+  turnSpeed: 10
   knockbackPower: 10
   knockbackDuration: 0.2
   hp: 2
